@@ -124,6 +124,25 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px;background:rgba(255,248,238,.97);border-top:1px solid var(--line)}
 .mobilebar .btn{flex:1}
+.scrollrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch}
+.scrollrow .card{flex:0 0 248px;scroll-snap-align:start}
+.price s{color:var(--mut);font-weight:600;font-size:.92rem}
+.tag.off{background:var(--burg);color:#fff}
+.heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.95);font-size:1.25rem;line-height:1;cursor:pointer;color:var(--burg);z-index:2}
+.heart.on{background:var(--burg);color:#fff;border-color:var(--burg)}
+.tools{display:flex;gap:9px;margin-top:9px}
+.tools .btn{flex:1;padding:8px 10px;font-size:.85rem}
+.btn.on{background:var(--gold2);border-color:var(--gold);color:#2b1a14}
+#compareTray{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:70;display:none;align-items:center;gap:10px;background:var(--burg);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 18px 44px rgba(0,0,0,.35);max-width:96vw}
+#compareTray.show{display:flex}
+#compareTray img{width:38px;height:38px;object-fit:cover;border-radius:999px;border:2px solid var(--gold2)}
+#compareTray .thumbs{display:flex;gap:6px}
+.cmpwrap{overflow-x:auto}
+.cmpgrid{display:grid;gap:16px;min-width:min-content}
+.cmpcol{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;width:230px;display:flex;flex-direction:column}
+.cmpcol img{height:150px;width:100%;object-fit:cover}
+.cmpcol .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cmpbox{position:relative;background:var(--cream);border-radius:26px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:24px}
 .dept{padding:44px 0}.dept.alt{background:var(--cream2)}.dept .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
 .reveal.in{opacity:1;transform:none}
@@ -149,8 +168,9 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
   <a class="logo" href="#home" aria-label="Al-Faisal Bakers and Mega Mart home"><img src="logo.jpg" alt="Al-Faisal Bakers shop front"><span><b>Al-Faisal Bakers</b><span>&amp; Mega Mart</span></span></a>
   <button class="iconbtn burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="links" id="links" aria-label="Main">
-   <a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#departments">Departments</a><a href="#cakes">Cakes</a><a href="#mart">Mega Mart</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a>
+   <a href="#categories">Categories</a><a href="#bestchoice">Best Choice</a><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#departments">Departments</a><a href="#cakes">Cakes</a><a href="#mart">Mega Mart</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a>
   </nav>
+  <button class="iconbtn" id="wishBtn" aria-label="Open wishlist">♥<span class="badge" id="wishCount">0</span></button>
   <button class="iconbtn" id="cartBtn" aria-label="Open cart">🛒<span class="badge" id="cartCount">0</span></button>
  </div>
  <div class="wrap searchrow">
@@ -181,6 +201,11 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
  <div class="cats" id="catGrid"></div>
 </div></section>
 
+<section id="bestchoice" style="padding-top:10px"><div class="wrap">
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">⭐ Best Choice</p><h2>Har department ki best choice</h2></div><p class="note">Har category se ek khaas pasand — dil dabakar wishlist mein save karein, ⇄ se compare karein.</p></div>
+ <div class="scrollrow" id="bestChoiceGrid" aria-label="Best choice products"></div>
+</div></section>
+
 <section id="offers" style="background:var(--cream2)"><div class="wrap">
  <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Special offers</p><h2>Deals &amp; bundles</h2></div><p>Sample offers — real deals dukaan se confirm karein.</p></div>
  <div class="offers">
@@ -188,6 +213,8 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
   <article class="offer reveal"><p class="sample">Sample offer</p><h3>🛒 Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="mart">Shop Grocery</button></p></article>
   <article class="offer reveal"><p class="sample">Sample offer</p><h3>🎁 Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts</button></p></article>
  </div>
+ <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold)">🏷️ Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
+ <div class="grid" id="offersGrid"></div>
 </div></section>
 
 <section id="shop"><div class="wrap">
@@ -221,10 +248,10 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
 <section style="background:var(--cream2)"><div class="wrap">
  <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Why shop with us</p><h2>Hayaseri ka apna bazaar</h2></div></div>
  <div class="why">
-  <div class="reveal">🎂<b>Fresh har roz</b><p>Cakes aur mithai fresh — Fresh, Delicious, Hygienic hamari pehchan hai.</p></div>
   <div class="reveal">💬<b>WhatsApp ordering</b><p>Cart banayein, ek tap mein order dukaan tak — 0317-6260977.</p></div>
-  <div class="reveal">🛒<b>Sab kuch ek jagah</b><p>Bakery, grocery, toys, party aur gifts — alag alag dukaanon ke chakkar khatam.</p></div>
-  <div class="reveal">🤝<b>Local &amp; trusted</b><p>Main Bazar Hayaseri ki apni dukaan, apne logon ki khidmat.</p></div>
+  <div class="reveal">📍<b>Local pickup · delivery confirm</b><p>Dukaan se pickup karein; delivery area aur charges WhatsApp par confirm karein — koi jhoota waada nahi.</p></div>
+  <div class="reveal">🎂<b>Fresh daily</b><p>Cakes aur mithai fresh — Fresh, Delicious, Hygienic hamari pehchan hai.</p></div>
+  <div class="reveal">🤝<b>Friendly local support</b><p>Main Bazar Hayaseri ki apni dukaan, apne logon ki khidmat. Bakery, grocery, toys, party, gifts — sab ek jagah.</p></div>
  </div>
  <div class="reveal" style="margin-top:26px;background:#fff;border:1px dashed var(--gold);border-radius:var(--r);padding:24px;text-align:center">
   <h3 class="serif" style="color:var(--burg);font-size:1.4rem">Customer reviews</h3>
@@ -297,7 +324,35 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
    <p class="price" id="mPrice"></p>
    <div class="qty"><button id="mMinus" aria-label="Decrease quantity">−</button><b id="mQty">1</b><button id="mPlus" aria-label="Increase quantity">+</button></div>
    <div class="row"><button class="btn" id="mAdd">Add to Cart</button><button class="btn wa" id="mWa">WhatsApp</button></div>
+   <div class="tools"><button class="btn ghost small" id="mWish" aria-pressed="false">♡ Wishlist</button><button class="btn ghost small" id="mCompare" aria-pressed="false">⇄ Compare</button></div>
   </div>
+ </div>
+</div>
+
+<div class="drawer" id="wishDrawer" aria-hidden="true">
+ <div class="scrim" id="wishScrim"></div>
+ <aside class="panel" role="dialog" aria-label="Wishlist">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Wishlist ♥</h2><button class="iconbtn" id="closeWish" aria-label="Close wishlist">✕</button></div>
+  <div id="wishItems"></div>
+  <p class="note" id="wishEmpty">Abhi wishlist khaali hai — dil wala button dabakar pasand save karein.</p>
+ </aside>
+</div>
+
+<div id="compareTray" role="region" aria-label="Compare tray">
+ <span class="thumbs" id="compareThumbs"></span>
+ <b id="compareCount">0/3</b>
+ <button class="btn gold small" id="openCompare">⇄ Compare karein</button>
+ <button class="btn ghost small" id="clearCompare">Clear all</button>
+</div>
+
+<div class="modal" id="compareModal" aria-hidden="true">
+ <div class="scrim" id="cmpScrim"></div>
+ <div class="cmpbox" role="dialog" aria-label="Compare products">
+  <button class="iconbtn x" id="closeCompare" aria-label="Close compare">✕</button>
+  <h2 class="serif" style="color:var(--burg);margin-bottom:6px">⇄ Compare Products</h2>
+  <p class="note" style="margin-bottom:16px">Sample prices — final qeemat aur availability dukaan se confirm karein.</p>
+  <div class="cmpwrap"><div class="cmpgrid" id="compareGrid"></div></div>
+  <p class="note" id="compareEmpty" hidden>Compare khaali hai — products par ⇄ Compare dabayein (zyada se zyada 3).</p>
  </div>
 </div>
 
@@ -325,42 +380,53 @@ const PRODUCTS=[
  {id:1,cat:"cakes",name:"Panda Kids Birthday Cake",price:1000,old:1400,pop:99,img:"cake-final.webp",desc:"Kids ka favourite panda theme cake, fresh cream ke saath. 1 pound sample."},
  {id:2,cat:"cakes",name:"Heart Wedding Cake",price:2500,pop:90,img:U("1535254973040-607b474cb50d"),desc:"Wedding aur engagement ke liye dil wala khaas cake."},
  {id:3,cat:"cakes",name:"Chocolate Fudge Cake",price:1400,pop:95,img:U("1578985545062-69928b1d9587"),desc:"Rich chocolate layers, har bite mein maza. 1 pound sample."},
- {id:4,cat:"bakery",name:"Fresh Cupcakes (6 pcs)",price:600,pop:80,img:U("1426869884541-df7117556757"),desc:"Soft, fresh cupcakes — bachon aur chai dono ke liye best."},
+ {id:4,cat:"bakery",name:"Fresh Cupcakes (6 pcs)",price:600,old:750,pop:80,img:U("1426869884541-df7117556757"),desc:"Soft, fresh cupcakes — bachon aur chai dono ke liye best."},
  {id:5,cat:"bakery",name:"Butter Cookies Box",price:450,pop:74,img:U("1499636136210-6f4ee915583e"),desc:"Crispy butter biscuits, chai ke saath perfect."},
  {id:6,cat:"bakery",name:"Fresh Bread & Buns",price:120,pop:70,img:U("1509440159596-0249088772ff"),desc:"Roz fresh bread aur buns, subah ke nashtay ke liye."},
- {id:7,cat:"mithai",name:"Gulab Jamun (1 kg)",price:900,pop:92,img:U("1558961363-fa8fdf82db35"),desc:"Garam, naram gulab jamun — mehmanon ki pehli pasand."},
+ {id:7,cat:"mithai",name:"Gulab Jamun (1 kg)",price:900,old:1100,pop:92,img:U("1558961363-fa8fdf82db35"),desc:"Garam, naram gulab jamun — mehmanon ki pehli pasand."},
  {id:8,cat:"mithai",name:"Mix Mithai Box (1 kg)",price:1100,pop:88,img:U("1488477181946-6428a0291777"),desc:"Barfi, laddu aur gulab jamun ka mix dabba."},
  {id:9,cat:"mithai",name:"Ras Malai (1 kg)",price:1200,pop:85,img:U("1551024506-0bccd828d307"),desc:"Thandi, creamy ras malai — garmi ka best ilaaj."},
- {id:10,cat:"mart",name:"Rice & Flour Essentials",price:1500,pop:96,img:U("1542838132-92c53300491e"),desc:"Chawal, aata aur roz ke grocery essentials."},
+ {id:10,cat:"mart",name:"Rice & Flour Essentials",price:1500,old:1800,pop:96,img:U("1542838132-92c53300491e"),desc:"Chawal, aata aur roz ke grocery essentials."},
  {id:11,cat:"mart",name:"Cooking Oil & Ghee",price:1800,pop:93,img:U("1474979266404-7eaacbcd87c5"),desc:"Khana pakane ke liye oil aur desi ghee options."},
  {id:12,cat:"mart",name:"Snacks, Chips & Juices",price:350,pop:82,img:U("1540420773420-3366772f4999"),desc:"Chips, chocolates, juices aur dairy products."},
- {id:13,cat:"toys",name:"Educational Toys Set",price:850,pop:78,img:U("1558060370-d644479cb6f7"),desc:"Seekhne aur khelne dono ke liye educational toys."},
+ {id:13,cat:"toys",name:"Educational Toys Set",price:850,old:1100,pop:78,img:U("1558060370-d644479cb6f7"),desc:"Seekhne aur khelne dono ke liye educational toys."},
  {id:14,cat:"toys",name:"Remote Control Car",price:1600,pop:84,img:U("1596461404969-9ae70a2830c1"),desc:"Bachon ki favourite RC car, mazboot aur fun."},
  {id:15,cat:"toys",name:"Dolls & Baby Toys",price:700,pop:72,img:U("1515488042361-ee00e0ddd4e4"),desc:"Naram dolls aur baby-safe khilonay."},
- {id:16,cat:"party",name:"Birthday Balloons Pack",price:400,pop:81,img:U("1527529482837-4698179dc6ce"),desc:"Rang birange balloons, birthday sajawat ke liye."},
+ {id:16,cat:"party",name:"Birthday Balloons Pack",price:400,old:550,pop:81,img:U("1527529482837-4698179dc6ce"),desc:"Rang birange balloons, birthday sajawat ke liye."},
  {id:17,cat:"party",name:"Party Decoration Kit",price:950,pop:76,img:U("1530103862676-de8c9debad1d"),desc:"Banner, balloons aur table decoration ka poora kit."},
- {id:18,cat:"gifts",name:"Gift Box with Chocolates",price:1300,pop:87,img:U("1549465220-1a8b9238cd48"),desc:"Chocolates ke saath khoobsurat gift box, wrapping included."},
+ {id:18,cat:"gifts",name:"Gift Box with Chocolates",price:1300,old:1600,pop:87,img:U("1549465220-1a8b9238cd48"),desc:"Chocolates ke saath khoobsurat gift box, wrapping included."},
  {id:19,cat:"gifts",name:"Fresh Flower Bouquet",price:1000,pop:79,img:U("1518895949257-7621c3c786d7"),desc:"Har occasion ke liye taza phoolon ka guldasta."},
  {id:20,cat:"gifts",name:"Celebration Gift Bundle",price:2200,old:2800,pop:91,img:U("1513201099705-a9746e1e201f"),desc:"Cake, gift aur balloons — poora celebration ek bundle mein."} ,
  {id:21,cat:"cakes",name:"Anniversary Cake",price:1800,pop:86,img:U("1464349095431-e9a21285b5f3"),desc:"Anniversary ke liye khaas design, naam ke saath."},
  {id:22,cat:"bakery",name:"Fresh Pizza (Medium)",price:999,pop:83,img:U("1513104890138-7c749659a591"),desc:"Cheesy fresh pizza, order par tayyar."},
  {id:23,cat:"mithai",name:"Barfi & Laddu (1 kg)",price:950,pop:84,img:U("1601303516361-9f8a0f0e0e0e"),desc:"Kaju barfi aur motichoor laddu options."},
- {id:24,cat:"mart",name:"Beverages & Juices Pack",price:600,pop:80,img:U("1437418747212-8d9709afab22"),desc:"Cold drinks, juices aur mineral water."},
+ {id:24,cat:"mart",name:"Beverages & Juices Pack",price:600,old:800,pop:80,img:U("1437418747212-8d9709afab22"),desc:"Cold drinks, juices aur mineral water."},
  {id:25,cat:"mart",name:"Chocolates Collection",price:500,pop:89,img:U("1549007994-cb92caebd54b"),desc:"Imported aur local chocolates har pasand ke liye."},
  {id:26,cat:"mart",name:"Household & Cleaning Essentials",price:750,pop:77,img:U("1584820927498-cfe5211fd8bf"),desc:"Cleaning, kitchen aur ghar ke roz ke essentials."},
- {id:27,cat:"toys",name:"Games & Puzzles",price:650,pop:75,img:U("1606092195730-5d7b9af1efc5"),desc:"Board games aur puzzles poori family ke liye."},
+ {id:27,cat:"toys",name:"Games & Puzzles",price:650,old:850,pop:75,img:U("1606092195730-5d7b9af1efc5"),desc:"Board games aur puzzles poori family ke liye."},
  {id:28,cat:"party",name:"Candles & Cake Toppers",price:300,pop:73,img:U("1530103862676-de8c9debad1d"),desc:"Birthday candles, toppers aur celebration accessories."},
  {id:29,cat:"party",name:"Birthday Sash & Accessories",price:450,pop:71,img:U("1464349153735-7db50ed83c84"),desc:"Sash, caps aur birthday photo props."},
  {id:30,cat:"gifts",name:"Gift Wrapping Service",price:200,pop:70,img:U("1513201099705-a9746e1e201f"),desc:"Khoobsurat wrapping har gift ke liye, card ke saath."}
 ];
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
 const fmt=n=>"Rs "+n.toLocaleString("en-PK");
-let activeCat="all",cart={};try{cart=JSON.parse(localStorage.getItem("alfaisal-cart")||"{}")}catch(e){cart={}}let modalId=null,modalQty=1;
+let activeCat="all",cart={},wishlist=new Set(),compare=[];
+try{wishlist=new Set(JSON.parse(localStorage.getItem("alfaisal-wishlist")||"[]"))}catch(e){}
+try{compare=JSON.parse(localStorage.getItem("alfaisal-compare")||"[]")}catch(e){compare=[]}try{cart=JSON.parse(localStorage.getItem("alfaisal-cart")||"{}")}catch(e){cart={}}let modalId=null,modalQty=1;
 const $=s=>document.querySelector(s);
 $("#catGrid").innerHTML=CATS.map(c=>`<button class="cat reveal" data-cat="${c.id}" aria-label="Shop ${c.name}"><img src="${c.img}" alt="${c.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'"><div><b>${c.icon} ${c.name}</b><span>${c.sub}</span></div></button>`).join("");
 $("#chips").innerHTML=[{id:"all",name:"⭐ All"}].concat(CATS.map(c=>({id:c.id,name:c.icon+" "+c.name}))).map(c=>`<button class="chip${c.id==="all"?" on":""}" data-chip="${c.id}">${c.name}</button>`).join("");
 
-function cardHTML(p){return `<article class="card"><div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.name} details"><img src="${p.img}" alt="${p.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'">${p.old?`<span class="tag">SAMPLE DEAL</span>`:""}<span class="avail">● Confirm at shop</span></div><div class="bd"><p class="catname">${catName(p.cat)}</p><h3>${p.name}</h3><p class="desc">${p.desc}</p><p class="price">${fmt(p.price)} <small>sample price</small></p><div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-open="${p.id}">Details</button></div></div></article>`;}
+const pct=p=>p.old?Math.round((1-p.price/p.old)*100):0;
+const priceHTML=p=>`${fmt(p.price)} ${p.old?`<s>${fmt(p.old)}</s> `:""}<small>sample price</small>`;
+function cardHTML(p){const w=wishlist.has(p.id),c=compare.includes(p.id);
+ return `<article class="card"><div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.name} details"><img src="${p.img}" alt="${p.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'">${p.old?`<span class="tag off">−${pct(p)}% SAMPLE</span>`:""}<button class="heart${w?" on":""}" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w?"Remove":"Add"} ${p.name} ${w?"from":"to"} wishlist">${w?"♥":"♡"}</button><span class="avail">● Confirm at shop</span></div><div class="bd"><p class="catname">${catName(p.cat)}</p><h3>${p.name}</h3><p class="desc">${p.desc}</p><p class="price">${priceHTML(p)}</p><div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-open="${p.id}">Details</button></div><div class="tools"><button class="btn ghost small${w?" on":""}" data-wish="${p.id}" aria-pressed="${w}">${w?"♥ Saved":"♡ Wishlist"}</button><button class="btn ghost small${c?" on":""}" data-compare="${p.id}" aria-pressed="${c}">⇄ Compare</button></div></div></article>`;}
+function renderBestChoice(){
+ $("#bestChoiceGrid").innerHTML=CATS.map(c=>PRODUCTS.filter(p=>p.cat===c.id).sort((a,b)=>b.pop-a.pop)[0]).filter(Boolean).map(cardHTML).join("");
+}
+function renderOffers(){
+ $("#offersGrid").innerHTML=PRODUCTS.filter(p=>p.old).sort((a,b)=>pct(b)-pct(a)).map(cardHTML).join("");
+}
 function renderDepartments(){
  $("#departments").innerHTML=CATS.map((c,i)=>{const items=PRODUCTS.filter(p=>p.cat===c.id);
   return `<section class="dept${i%2?" alt":""}" id="dept-${c.id}"><div class="wrap">
@@ -373,14 +439,7 @@ function render(){
  let list=PRODUCTS.filter(p=>(activeCat==="all"||p.cat===activeCat)&&(!q||(p.name+" "+p.desc+" "+catName(p.cat)).toLowerCase().includes(q)));
  if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);
  else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>b.pop-a.pop);
- $("#grid").innerHTML=list.map(p=>`<article class="card">
-  <div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.name} details">
-   <img src="${p.img}" alt="${p.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'">
-   ${p.old?`<span class="tag">SAMPLE DEAL</span>`:""}<span class="avail">● Confirm at shop</span></div>
-  <div class="bd"><p class="catname">${catName(p.cat)}</p><h3>${p.name}</h3><p class="desc">${p.desc}</p>
-   <p class="price">${fmt(p.price)} <small>sample price</small></p>
-   <div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-open="${p.id}">Details</button></div>
-  </div></article>`).join("");
+ $("#grid").innerHTML=list.map(cardHTML).join("");
  $("#empty").hidden=list.length>0;
  $("#resultCount").textContent=list.length+" products";
 }
@@ -392,7 +451,13 @@ function setCat(id,scroll){
 }
 document.addEventListener("click",e=>{
  const cat=e.target.closest("[data-cat]"),chip=e.target.closest("[data-chip]"),add=e.target.closest("[data-add]"),
- open=e.target.closest("[data-open]"),go=e.target.closest("[data-goto]");
+ open=e.target.closest("[data-open]"),go=e.target.closest("[data-goto]"),
+ wish=e.target.closest("[data-wish]"),cmp=e.target.closest("[data-compare]"),
+ cmpDel=e.target.closest("[data-compare-del]"),wishDel=e.target.closest("[data-wish-del]");
+ if(wish){toggleWish(+wish.dataset.wish);return;}
+ if(wishDel){toggleWish(+wishDel.dataset.wishDel);return;}
+ if(cmp){toggleCompare(+cmp.dataset.compare);return;}
+ if(cmpDel){toggleCompare(+cmpDel.dataset.compareDel);renderCompare();return;}
  if(cat)setCat(cat.dataset.cat,true);
  if(chip)setCat(chip.dataset.chip,false);
  if(go)setCat(go.dataset.goto,true);
@@ -401,16 +466,79 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&e.target.matches("[data-open]"))openModal(+e.target.dataset.open);
- if(e.key==="Escape"){closeDrawer();closeModal();$("#links").classList.remove("open");}
+ if(e.key==="Escape"){closeDrawer();closeModal();closeWish();closeCompare();$("#links").classList.remove("open");}
 });
 $("#search").addEventListener("input",render);
 $("#searchBtn").addEventListener("click",()=>{$("#shop").scrollIntoView({behavior:"smooth"});render();});
 $("#sort").addEventListener("change",render);
 $("#burger").addEventListener("click",()=>{const l=$("#links");l.classList.toggle("open");$("#burger").setAttribute("aria-expanded",l.classList.contains("open"));});
 $("#links").addEventListener("click",()=>$("#links").classList.remove("open"));
+function saveWish(){try{localStorage.setItem("alfaisal-wishlist",JSON.stringify([...wishlist]))}catch(e){}}
+function syncWish(){
+ document.querySelectorAll("[data-wish]").forEach(b=>{const id=+b.dataset.wish,w=wishlist.has(id);
+  b.classList.toggle("on",w);b.setAttribute("aria-pressed",w);
+  if(b.classList.contains("heart"))b.textContent=w?"♥":"♡";
+  else b.textContent=w?"♥ Saved":"♡ Wishlist";});
+ const mw=$("#mWish");if(mw&&modalId){const w=wishlist.has(modalId);mw.classList.toggle("on",w);mw.setAttribute("aria-pressed",w);mw.textContent=w?"♥ Saved":"♡ Wishlist";}
+ renderWishDrawer();
+}
+function renderWishDrawer(){
+ const items=[...wishlist].map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+ $("#wishCount").textContent=items.length;
+ $("#wishEmpty").hidden=items.length>0;
+ $("#wishItems").innerHTML=items.map(p=>`<div class="citem">
+  <img src="${p.img}" alt="" onerror="this.src='logo.jpg'">
+  <div style="flex:1"><b>${p.name}</b><br><span class="note">${catName(p.cat)} · ${fmt(p.price)} sample</span>
+  <div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-wish-del="${p.id}">♥ Remove</button></div></div></div>`).join("");
+}
+function toggleWish(id){
+ if(wishlist.has(id)){wishlist.delete(id);toast("Wishlist se hata diya");}
+ else{wishlist.add(id);toast("♥ Wishlist mein save ho gaya");}
+ saveWish();syncWish();
+}
+function openWish(){$("#wishDrawer").classList.add("open");$("#wishDrawer").setAttribute("aria-hidden","false");}
+function closeWish(){$("#wishDrawer").classList.remove("open");$("#wishDrawer").setAttribute("aria-hidden","true");}
+$("#wishBtn").onclick=openWish;$("#closeWish").onclick=closeWish;$("#wishScrim").onclick=closeWish;
+function saveCompare(){try{localStorage.setItem("alfaisal-compare",JSON.stringify(compare))}catch(e){}}
+function syncCompare(){
+ document.querySelectorAll("[data-compare]").forEach(b=>{const on=compare.includes(+b.dataset.compare);
+  b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+ const mc=$("#mCompare");if(mc&&modalId){const on=compare.includes(modalId);mc.classList.toggle("on",on);mc.setAttribute("aria-pressed",on);}
+ const items=compare.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+ $("#compareTray").classList.toggle("show",items.length>0);
+ $("#compareCount").textContent=items.length+"/3";
+ $("#compareThumbs").innerHTML=items.map(p=>`<img src="${p.img}" alt="${p.name}" onerror="this.src='logo.jpg'">`).join("");
+}
+function toggleCompare(id){
+ if(compare.includes(id)){compare=compare.filter(x=>x!==id);toast("Compare se hata diya");}
+ else if(compare.length>=3){toast("Zyada se zyada 3 products compare ho sakte hain — pehle ek hatayein");return;}
+ else{compare.push(id);toast("⇄ Compare mein add ho gaya ("+compare.length+"/3)");}
+ saveCompare();syncCompare();
+}
+function renderCompare(){
+ const items=compare.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+ $("#compareEmpty").hidden=items.length>0;
+ const g=$("#compareGrid");
+ g.style.gridTemplateColumns=`repeat(${Math.max(items.length,1)},230px)`;
+ g.innerHTML=items.map(p=>`<div class="cmpcol">
+  <img src="${p.img}" alt="${p.name} (demo photo)" onerror="this.src='logo.jpg'">
+  <div class="bd"><p class="catname">${catName(p.cat)}</p><h3 class="serif" style="color:var(--burg)">${p.name}</h3>
+  <p class="desc">${p.desc}</p>
+  <p class="price">${priceHTML(p)}</p>
+  ${p.old?`<p class="note">Sample deal: −${pct(p)}% (purani sample qeemat ${fmt(p.old)})</p>`:`<p class="note">Sample deal: —</p>`}
+  <p class="note">● Availability dukaan se confirm karein</p>
+  <div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-compare-del="${p.id}">Remove</button></div>
+  </div></div>`).join("");
+}
+function openCompare(){renderCompare();$("#compareModal").classList.add("open");$("#compareModal").setAttribute("aria-hidden","false");}
+function closeCompare(){$("#compareModal").classList.remove("open");$("#compareModal").setAttribute("aria-hidden","true");}
+$("#openCompare").onclick=openCompare;$("#closeCompare").onclick=closeCompare;$("#cmpScrim").onclick=closeCompare;
+$("#clearCompare").onclick=()=>{compare=[];saveCompare();syncCompare();renderCompare();toast("Compare clear ho gaya");};
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function addToCart(id,qty){cart[id]=(cart[id]||0)+qty;renderCart();toast("✓ Cart mein add ho gaya");}
 Object.keys(cart).forEach(id=>{if(!PRODUCTS.find(p=>p.id==id))delete cart[id]});
+wishlist=new Set([...wishlist].filter(id=>PRODUCTS.find(p=>p.id===id)));
+compare=compare.filter(id=>PRODUCTS.find(p=>p.id===id)).slice(0,3);
 function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id==id).price*q,0);}
 function renderCart(){try{localStorage.setItem("alfaisal-cart",JSON.stringify(cart))}catch(e){}
  const items=Object.entries(cart);
@@ -449,7 +577,8 @@ function openModal(id){
  const p=PRODUCTS.find(x=>x.id===id);modalId=id;modalQty=1;
  $("#mImg").src=p.img;$("#mImg").alt=p.name+" (demo photo)";$("#mImg").onerror=function(){this.src="logo.jpg";};
  $("#mCat").textContent=catName(p.cat);$("#mName").textContent=p.name;$("#mDesc").textContent=p.desc;
- $("#mPrice").innerHTML=fmt(p.price)+' <small>sample price — final dukaan se confirm</small>';
+ $("#mPrice").innerHTML=priceHTML(p)+(p.old?` <small>· −${pct(p)}% SAMPLE</small>`:"");
+ syncWish();syncCompare();
  $("#mQty").textContent=modalQty;
  $("#modal").classList.add("open");$("#modal").setAttribute("aria-hidden","false");
 }
@@ -457,6 +586,8 @@ function closeModal(){$("#modal").classList.remove("open");$("#modal").setAttrib
 $("#closeModal").onclick=closeModal;$("#mScrim").onclick=closeModal;
 $("#mPlus").onclick=()=>{modalQty++;$("#mQty").textContent=modalQty;};
 $("#mMinus").onclick=()=>{if(modalQty>1)modalQty--;$("#mQty").textContent=modalQty;};
+$("#mWish").onclick=()=>toggleWish(modalId);
+$("#mCompare").onclick=()=>toggleCompare(modalId);
 $("#mAdd").onclick=()=>{addToCart(modalId,modalQty);closeModal();openDrawer();};
 $("#mWa").onclick=()=>{const p=PRODUCTS.find(x=>x.id===modalId);
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(`Assalamualaikum! Mujhe ${p.name} x${modalQty} chahiye. Sample price ${fmt(p.price)}. Confirm kar dein.`),"_blank","noopener");};
@@ -478,7 +609,7 @@ $("#cakeForm").addEventListener("submit",e=>{
 });
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in");}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-renderDepartments();render();renderCart();
+renderBestChoice();renderOffers();renderDepartments();render();renderCart();syncWish();syncCompare();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
