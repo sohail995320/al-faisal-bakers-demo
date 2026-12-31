@@ -376,6 +376,47 @@ body,.chip,.cat,.iconbtn,.qty button,input,select,textarea,.search input{color:v
  .links a{font-size:1.02rem}
  .mobilebar{box-shadow:0 -6px 24px rgba(61,13,26,.12)}
 }
+
+/* ===== v10 mobile overflow fix (Sohail screenshot 2026-12-31) =====
+   Root cause: CSS grid/flex items default to min-width:auto (= min-content).
+   The hero is a grid; its first column contains .herocats, a nowrap
+   overflow-x:auto chip row whose min-content is the sum of all chips
+   (~560px). That forced the hero column wider than the phone viewport,
+   so headline/buttons/chips spilled right and the burgundy hero
+   background ended at ~78% of the screen. Same risk in every grid. */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+body{width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+.wrap{width:100%;max-width:1180px}
+.hero,.topbar,header,section,footer{max-width:100%}
+.hero .wrap{width:100%;min-width:0}
+.hero .wrap>*,.split>*,.collage>*,.grid>*,.cats>*,.offers>*,.why>*,
+.dept-feature>*,.dept-sub>*,.dept-list>*,footer .cols>*,.fgrid>*,
+.mbox>*,.cmpgrid>*,.sec-head>*,.nav>*,.search>*,.cta>*,.trust>*{min-width:0}
+.herocats,.chips,.scrollrow{max-width:calc(100% + 28px)}
+.herocats button,.chip{flex:0 0 auto}
+.hero h1,.hero p,.eyebrow{overflow-wrap:break-word}
+.cta .btn{flex:1 1 0;min-width:0}
+.search .btn{flex:none}
+.logo{min-width:0;overflow:hidden}
+.logo>span{min-width:0;overflow:hidden}
+.logo b,.logo span span{overflow:hidden;text-overflow:ellipsis}
+.topbar{overflow-wrap:break-word}
+.cmpwrap{max-width:100%}
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .collage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .grid,.dept .grid,.dept-sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .cats,.why,footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dept-feature,.dept-list{grid-template-columns:minmax(0,1fr)}
+ .offers{grid-template-columns:minmax(0,1fr)}
+ .herocats{width:calc(100% + 28px)}
+ .hero h1{font-size:2.15rem}
+ .cta .btn{padding:13px 8px}
+}
+@media(max-width:380px){.hero h1{font-size:1.95rem}}
 </style>
 </head>
 <body>
