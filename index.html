@@ -417,9 +417,45 @@ img,svg,video{max-width:100%}
  .cta .btn{padding:13px 8px}
 }
 @media(max-width:380px){.hero h1{font-size:1.95rem}}
+
+/* ===== v11 reel-style scroll animation (Claude+Blender inspired, vanilla) ===== */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:200;pointer-events:none}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:wordIn .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.hero .collage{will-change:transform}
+.card{animation:cardIn .55s cubic-bezier(.2,.7,.2,1) both}
+.grid .card:nth-child(2),.dept .card:nth-child(2){animation-delay:40ms}.grid .card:nth-child(3),.dept .card:nth-child(3){animation-delay:80ms}
+.grid .card:nth-child(4),.dept .card:nth-child(4){animation-delay:120ms}.grid .card:nth-child(5){animation-delay:160ms}
+.grid .card:nth-child(6){animation-delay:200ms}.grid .card:nth-child(n+7){animation-delay:240ms}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* Sticky cake scene */
+.cake-scene{height:280vh;position:relative;background:radial-gradient(800px 500px at 50% 30%,#6d1c30,var(--burg) 65%);color:#fff;padding:0}
+.cake-sticky{position:sticky;top:0;height:100svh;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 14px 84px;min-width:0}
+.cake-sticky .eyebrow{color:var(--gold2)}
+.cake-sticky h2{font-size:clamp(1.9rem,6vw,3.4rem);max-width:16ch}
+.cake-sticky h2 .w{display:inline-block;opacity:.18;transform:translateY(.35em);transition:none}
+.cake-stage{position:relative;width:min(86vw,520px);aspect-ratio:4/3;margin:20px auto 8px;min-width:0}
+.cake-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45);will-change:transform,opacity}
+#cakeMaking{opacity:1}
+#cakeFinal{opacity:0}
+.orbit-chip{position:absolute;left:0;top:0;z-index:3;background:rgba(255,251,243,.94);color:var(--burg);font-weight:800;font-size:.78rem;padding:8px 13px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);will-change:transform;white-space:nowrap}
+.scene-progress{width:min(70vw,340px);height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:14px auto 6px;overflow:hidden}
+.scene-progress i{display:block;height:100%;width:0;background:var(--gold2);border-radius:99px}
+.scene-step{color:#f3ddc8;font-weight:700;min-height:1.4em}
+.cake-sticky .cta{justify-content:center;margin-top:14px;width:min(92vw,440px)}
+@media(max-width:860px){.cake-scene{height:250vh}.cake-sticky{padding-top:118px}.orbit-chip{font-size:.7rem;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){
+ .cake-scene{height:auto}.cake-sticky{position:static;height:auto}
+ #cakeMaking{display:none}#cakeFinal{position:relative;opacity:1!important;transform:none!important}
+ .hero h1 .w,.card{animation:none;opacity:1;transform:none}
+ .cake-sticky h2 .w{opacity:1;transform:none}
+ #scrollProgress{display:none}
+}
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <div class="topbar">Fresh daily in Hayaseri &nbsp;·&nbsp; Bakery, mithai, grocery, toys &amp; gifts &nbsp;·&nbsp; WhatsApp order: <a href="https://wa.me/923176260977" target="_blank" rel="noopener">0317-6260977</a></div>
 <header>
  <div class="wrap nav">
@@ -441,7 +477,7 @@ img,svg,video{max-width:100%}
  <div class="wrap">
   <div>
    <p class="eyebrow">Bakery · Sweets · Mega Mart — Hayaseri</p>
-   <h1>Everything You Love, <em>All in One Place.</em></h1>
+   <h1><span class="w" style="--i:0">Everything</span> <span class="w" style="--i:1">You</span> <span class="w" style="--i:2">Love,</span> <em><span class="w" style="--i:3">All</span> <span class="w" style="--i:4">in</span> <span class="w" style="--i:5">One</span> <span class="w" style="--i:6">Place.</span></em></h1>
    <p>Fresh Bakery, Delicious Sweets, Groceries, Gifts &amp; More. Cakes for every khushi, mithai for every mehman, aur roz ki har zaroorat — sirf Al-Faisal par.</p>
    <div class="cta"><a class="btn gold" href="#shop">Shop Now</a><a class="btn ghost" href="#categories">Explore Categories</a></div>
    <div class="herocats"><button data-goto="cakes">Cakes</button><button data-goto="mithai">Mithai</button><button data-goto="grocery">Grocery</button><button data-goto="toys">Toys</button><button data-goto="gifts">Gifts</button><button data-goto="party">Party</button></div><div class="trust"><span>✓ WhatsApp ordering</span><span>✓ Custom cakes</span><span>✓ Taste aur rate, dono shock!</span></div>
@@ -489,12 +525,25 @@ img,svg,video{max-width:100%}
 
 <div id="departments" aria-label="Shop by department"></div>
 
-<section id="cakes" class="dark"><div class="wrap split">
- <img src="cake-making.webp" alt="Baker spreading fresh cream on a cake (demo visual)" loading="lazy">
- <div class="reveal"><p class="eyebrow">Featured cakes</p><h2>Har khushi ka meetha lamha</h2>
- <p>Birthday, wedding, anniversary ya custom theme — panda kids cake se heart wedding cake tak, aapki pasand ka design fresh banaya jata hai. Photo bhejein, hum waisa hi banayenge.</p>
- <div class="cta"><button class="btn gold" data-goto="cakes">Browse Cakes</button><a class="btn ghost" href="#custom">Order Custom Cake</a></div></div>
-</div></section>
+<section id="cakes" class="cake-scene" aria-label="Featured cakes scroll story">
+ <div class="cake-sticky">
+  <p class="eyebrow">Featured cakes · scroll karein</p>
+  <h2 id="sceneHead"><span class="w">Har</span> <span class="w">khushi</span> <span class="w">ka</span> <span class="w">meetha</span> <span class="w">lamha</span></h2>
+  <div class="cake-stage" id="cakeStage">
+   <img id="cakeMaking" src="cake-making.webp" alt="Baker spreading fresh cream on a cake (demo visual)" loading="lazy">
+   <img id="cakeFinal" src="cake-final.webp" alt="Finished pink birthday cake (demo visual)" loading="lazy">
+   <span class="orbit-chip" data-orbit="0">Fresh Cream</span>
+   <span class="orbit-chip" data-orbit="1">Birthday</span>
+   <span class="orbit-chip" data-orbit="2">Wedding</span>
+   <span class="orbit-chip" data-orbit="3">Custom Design</span>
+   <span class="orbit-chip" data-orbit="4">Mithai</span>
+   <span class="orbit-chip" data-orbit="5">Gifts</span>
+  </div>
+  <div class="scene-progress" aria-hidden="true"><i id="sceneBar"></i></div>
+  <p class="scene-step" id="sceneStep">Fresh cream lag raha hai…</p>
+  <div class="cta"><button class="btn gold" data-goto="cakes">Browse Cakes</button><a class="btn ghost" href="#custom">Order Custom Cake</a></div>
+ </div>
+</section>
 
 <section id="mart"><div class="wrap split">
  <div class="reveal"><p class="eyebrow" style="color:var(--gold-dark)">Mega Mart</p><h2>Roz ka saaman, bina chakkar</h2>
@@ -920,6 +969,54 @@ function init(){
 }
 init();
 window.addEventListener("pageshow",()=>{safeStep(()=>{$("#search").value="";userTyped=false;activeCat="all";document.querySelectorAll("[data-chip]").forEach(b=>b.classList.toggle("on",b.dataset.chip==="all"));render();});});
+
+/* ===== v11 scroll-driven animation engine (rAF, transform/opacity only) ===== */
+(function(){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const bar=document.getElementById("scrollProgress");
+ const scene=document.getElementById("cakes"),stage=document.getElementById("cakeStage");
+ const making=document.getElementById("cakeMaking"),final=document.getElementById("cakeFinal");
+ const sceneBar=document.getElementById("sceneBar"),step=document.getElementById("sceneStep");
+ const words=[...document.querySelectorAll("#sceneHead .w")];
+ const chips=[...document.querySelectorAll(".orbit-chip")];
+ const collage=document.querySelector(".hero .collage");
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const ease=t=>t*t*(3-2*t);
+ if(reduced){words.forEach(w=>{w.style.opacity=1;w.style.transform="none"});return;}
+ document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*70)+'ms'});
+ let ticking=false;
+ function frame(){
+  ticking=false;
+  const y=scrollY,doc=document.documentElement;
+  const max=doc.scrollHeight-innerHeight;
+  if(bar)bar.style.width=(max>0?clamp(y/max,0,1)*100:0)+"%";
+  if(collage&&y<innerHeight)collage.style.transform="translateY("+(y*0.07)+"px)";
+  if(!scene||!stage)return;
+  const r=scene.getBoundingClientRect();
+  const total=scene.offsetHeight-innerHeight;
+  const p=clamp(-r.top/Math.max(total,1),0,1),e=ease(p);
+  const fade=clamp((p-0.25)/0.5,0,1);
+  if(making){making.style.opacity=1-fade;making.style.transform=`scale(${1+e*0.16}) rotate(${-2+e*4}deg) translateY(${-e*14}px)`;}
+  if(final){final.style.opacity=fade;final.style.transform=`scale(${0.9+e*0.16}) rotate(${3-e*3}deg) translateY(${(1-e)*18}px)`;}
+  if(sceneBar)sceneBar.style.width=(p*100)+"%";
+  if(step)step.textContent=p<0.33?"Fresh cream lag raha hai…":p<0.72?"Design ban raha hai…":"Tayyar! Aapki khushi ke liye.";
+  words.forEach((w,i)=>{const t=clamp(p*words.length-i,0,1);w.style.opacity=0.18+0.82*t;w.style.transform=`translateY(${(1-t)*0.35}em)`;});
+  const W=stage.clientWidth,H=stage.clientHeight;
+  chips.forEach((c,i)=>{
+   const a=(i/chips.length)*Math.PI*2+p*Math.PI*1.6;
+   const rx=W*0.47,ry=H*0.58;
+   const x=W/2+Math.cos(a)*rx-c.offsetWidth/2;
+   const y2=H/2+Math.sin(a)*ry-c.offsetHeight/2;
+   const depth=0.75+0.25*Math.sin(a);
+   c.style.transform=`translate(${x}px,${y2}px) scale(${depth})`;
+   c.style.opacity=0.55+0.45*depth;
+  });
+ }
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+ addEventListener("scroll",onScroll,{passive:true});
+ addEventListener("resize",onScroll,{passive:true});
+ frame();
+})();
 </script>
 </body>
 </html>
