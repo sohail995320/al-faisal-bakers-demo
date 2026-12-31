@@ -23,7 +23,34 @@ form{display:grid;gap:14px;max-width:640px;margin-top:30px}label{font-weight:700
 :focus-visible{outline:3px solid #f3c96b;outline-offset:3px}
 #products article{color:#3b1d12}#filters button{color:#3b1d12}#filters button[aria-pressed="true"]{background:#f3c96b!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style><noscript><style>.reveal{opacity:1;transform:none}.realstage .final{opacity:1}</style></noscript></head><body>
+
+/* Shop (moved from inline) */
+.shop{max-width:1080px;margin:auto;padding:24px 18px}.search{width:100%;padding:14px;border-radius:12px;border:2px solid #c9973f;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filterbtn{padding:10px 16px;border-radius:999px;border:2px solid #5b1f1f;background:#fff;font-weight:700;min-height:44px}
+.filterbtn[aria-pressed="true"]{background:#5b1f1f;color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pcard{background:#fff;padding:16px;border-radius:16px;box-shadow:0 4px 16px #0001}.addbtn{background:#5b1f1f;color:#fff;border:0;padding:10px 14px;border-radius:999px;min-height:44px}
+.cartbar{position:sticky;bottom:76px;background:#3b1d12;color:#fff;padding:14px;border-radius:16px;margin-top:16px}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff22}
+.qtybtn{width:36px;height:36px;border-radius:50%;border:0;background:#f3c96b;font-weight:800}
+.sendcart{background:#1faa55;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;min-height:48px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+@media print{header,.sticky,.cartbar,.btns{display:none!important}body{padding:0;background:#fff}section{padding:12px}}
+</style><noscript><style>.reveal{opacity:1;transform:none}.realstage .final{opacity:1}
+/* Shop (moved from inline) */
+.shop{max-width:1080px;margin:auto;padding:24px 18px}.search{width:100%;padding:14px;border-radius:12px;border:2px solid #c9973f;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filterbtn{padding:10px 16px;border-radius:999px;border:2px solid #5b1f1f;background:#fff;font-weight:700;min-height:44px}
+.filterbtn[aria-pressed="true"]{background:#5b1f1f;color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pcard{background:#fff;padding:16px;border-radius:16px;box-shadow:0 4px 16px #0001}.addbtn{background:#5b1f1f;color:#fff;border:0;padding:10px 14px;border-radius:999px;min-height:44px}
+.cartbar{position:sticky;bottom:76px;background:#3b1d12;color:#fff;padding:14px;border-radius:16px;margin-top:16px}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff22}
+.qtybtn{width:36px;height:36px;border-radius:50%;border:0;background:#f3c96b;font-weight:800}
+.sendcart{background:#1faa55;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;min-height:48px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+@media print{header,.sticky,.cartbar,.btns{display:none!important}body{padding:0;background:#fff}section{padding:12px}}
+</style></noscript></head><body>
+<a class="skip" href="#shop">Skip to shop</a>
 <header><div class="wrap nav"><div class="logo"><img loading="lazy" decoding="async" src="logo.jpg" alt="Al-Faisal Bakers & Mega Mart shop front logo"><div><b>Al-Faisal Bakers & Mega Mart</b><span>Fresh · Delicious · Hygienic</span></div></div><nav><a href="#cakes">Cakes</a><a href="#categories">Categories</a><a href="#order">Order</a><a href="https://wa.me/923176260977">WhatsApp</a></nav></div></header>
 <main>
 <section class="hero" style="padding:0"><img fetchpriority="high" decoding="async" class="bg" id="heroImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80&auto=format&fit=crop" alt="Fresh celebration cake"><div class="wrap"><p class="eyebrow hero-in">Main Bazar Hayaseri · Dir Lower</p><h1 class="hero-in">Har khushi ke liye <em>fresh cake.</em></h1><p class="hero-in">Al-Faisal Bakers & Mega Mart — customised cakes, roz ki mithai, bachon ke toys, party items aur grocery. Taste aur rate, dono shock!</p><div class="btns hero-in"><a class="btn magnetic" href="https://wa.me/923176260977?text=Assalamualaikum!%20Cake%20order%20karna%20hai">WhatsApp par Order Karein</a><a class="btn ghost" href="#build">Scroll karke cake banta dekhein</a></div><p class="scrollhint">↓ Scroll</p></div></section>
@@ -70,27 +97,31 @@ const t=document.getElementById('type'),b=document.getElementById('budget'),nt=d
 const msg=['Assalamualaikum! Main '+n.value.trim()+'.','Order: '+t.value,'Budget: '+b.value,'Date: '+d.value,'Design: '+(nt.value.trim()||'-')].join('\n');
 open('https://wa.me/923176260977?text='+encodeURIComponent(msg),'_blank','noopener');});
 </script>
-<section id="shop" style="max-width:1080px;margin:auto;padding:24px 18px">
+<section id="shop" class="shop" aria-label="Shop">
 <h2>Search & Order — Cake, Mithai, Toys, Grocery</h2>
 <p>Sample prices — confirm on WhatsApp. Add items, cart WhatsApp par bhej dein.</p>
-<input id="q" type="search" placeholder="Search cake, mithai, toy, grocery..." aria-label="Search products" style="width:100%;padding:14px;border-radius:12px;border:2px solid #c9973f;font-size:16px">
-<div id="filters" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div>
-<div id="products" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"></div>
-<div id="cartbar" style="position:sticky;bottom:76px;background:#3b1d12;color:#fff;padding:14px;border-radius:16px;margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<span id="cartinfo" aria-live="polite">Cart khaali hai</span>
-<button id="sendcart" style="background:#1faa55;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700">WhatsApp par order bhejein</button></div>
-</section>
+<input id="q" class="search" type="search" placeholder="Search cake, mithai, toy, grocery..." aria-label="Search products" autocomplete="off">
+<div id="filters" class="filters" role="group" aria-label="Categories"></div>
+<div id="products" class="products" aria-live="polite"></div>
+<div id="cartbar" class="cartbar"><div id="cartlines"></div><p id="cartinfo" aria-live="polite">Cart khaali hai — kuch add karein.</p><button id="sendcart" class="sendcart">WhatsApp par order bhejein</button> <button id="clearcart" class="qtybtn" aria-label="Clear cart" style="width:auto;border-radius:999px;padding:0 14px">Clear</button></div></section>
 <script>
 const P=[["Panda Kids Cake","cakes",1000],["Heart Wedding Cake","cakes",1400],["New Year Cake","cakes",700],["Daily Mithai 1kg","mithai",800],["Soft Toy","toys",600],["Party Balloons Pack","party",300],["Grocery Basket","grocery",2000],["Custom Cake","cakes",1400]];
 let cat="all",cart={};
 const cats=["all","cakes","mithai","toys","party","grocery"];
-filters.innerHTML=cats.map(c=>`<button data-c="${c}" aria-pressed="${c==cat}" style="padding:10px 16px;border-radius:999px;border:2px solid #5b1f1f;background:#fff;font-weight:700">${c}</button>`).join("");
+filters.innerHTML=cats.map(c=>`<button class="filterbtn" data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("");
 filters.onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cat));render()}};
 q.oninput=render;
 products.onclick=e=>{const n=e.target.dataset&&e.target.dataset.add;if(n)add(n)};
-function render(){products.innerHTML=P.filter(x=>(cat=="all"||x[1]==cat)&&x[0].toLowerCase().includes(q.value.toLowerCase())).map(x=>`<article style="background:#fff;padding:16px;border-radius:16px;box-shadow:0 4px 16px #0001"><h3>${x[0]}</h3><p>${x[1]} · Rs ${x[2]} <small>(sample)</small></p><button data-add="${x[0]}" style="background:#5b1f1f;color:#fff;border:0;padding:10px 14px;border-radius:999px">Add to cart</button></article>`).join("")||"<p>Kuch nahi mila — WhatsApp par pooch lein.</p>"}
-function add(n){cart[n]=(cart[n]||0)+1;let t=Object.entries(cart).reduce((a,[k,v])=>a+v*P.find(x=>x[0]==k)[2],0);cartinfo.textContent=Object.values(cart).reduce((a,b)=>a+b,0)+" items · Rs "+t+" (sample)"}
+function render(){products.innerHTML=P.filter(x=>(cat=="all"||x[1]==cat)&&x[0].toLowerCase().includes(q.value.toLowerCase())).map(x=>`<article class="pcard"><h3>${x[0]}</h3><p>${x[1]} · Rs ${x[2]} <small>(sample)</small></p><button class="addbtn" data-add="${x[0]}" aria-label="Add ${x[0]} to cart">Add to cart</button></article>`).join("")||"<p>Kuch nahi mila — WhatsApp par pooch lein.</p>"}
+function esc(t){return t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function total(){return Object.entries(cart).reduce((a,[k,v])=>{const f=P.find(x=>x[0]==k);return a+(f?v*f[2]:0)},0)}
+function drawCart(){const lines=Object.entries(cart);cartlines.innerHTML=lines.length?lines.map(([k,v])=>`<div class="cartline"><span>${esc(k)} x${v}</span><span><button class="qtybtn" data-dec="${esc(k)}" aria-label="Remove one ${esc(k)}">-</button> <button class="qtybtn" data-inc="${esc(k)}" aria-label="Add one ${esc(k)}">+</button> <button class="qtybtn" data-del="${esc(k)}" aria-label="Remove ${esc(k)}">x</button></span></div>`).join(""):"";cartinfo.textContent=lines.length?Object.values(cart).reduce((a,b)=>a+b,0)+" items · Rs "+total()+" (sample)":"Cart khaali hai — kuch add karein."}
+function add(n){if(!P.some(x=>x[0]==n))return;cart[n]=Math.min(99,(cart[n]||0)+1);drawCart()}
+cartbar.addEventListener("click",e=>{const d=e.target.dataset||{};if(d.inc)add(d.inc);if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];drawCart()}if(d.del){delete cart[d.del];drawCart()}});
+clearcart.onclick=()=>{cart={};drawCart()};
+drawCart();
 sendcart.onclick=()=>{let lines=Object.entries(cart).map(([k,v])=>k+" x"+v);let tot=Object.entries(cart).reduce((a,[k,v])=>a+v*P.find(x=>x[0]==k)[2],0);let msg=lines.length?"Assalamualaikum Al-Faisal Bakers & Mega Mart, order:\n"+lines.join("\n")+"\nTotal (sample): Rs "+tot:"Assalamualaikum, order karna hai";open("https://wa.me/923176260977?text="+encodeURIComponent(msg),"_blank","noopener")};
 render();
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
