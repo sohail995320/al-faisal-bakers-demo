@@ -452,6 +452,31 @@ img,svg,video{max-width:100%}
  .cake-sticky h2 .w{opacity:1;transform:none}
  #scrollProgress{display:none}
 }
+
+/* ===== v12 sticky-scene contrast + header badge clip fix =====
+   Bug 1: .cake-scene is a dark burgundy section but is neither .hero nor
+   .dark, so the v8 dark-context ghost rule never applied to it. Its
+   "Order Custom Cake" .btn.ghost kept burgundy text (#3d0d1a) on the
+   burgundy scene background = 1.00:1, invisible. Fix: treat the scene
+   (and any future dark section) as a dark context. White on #3d0d1a =
+   16.52:1; white on the radial centre #6d1c30 = 11.30:1 (WCAG AA pass).
+   Focus outline also switched to gold2 (8.71:1 vs 2.54:1 for gold-dark).
+   Bug 2: header cart/wishlist badges sat at right:-6px on the last nav
+   button; with overflow-x:clip on html/body they could be clipped at
+   the right viewport edge on mobile. Fix: pull badges inside the
+   button's right edge, give the nav end breathing room, keep header
+   overflow visible, and add a cream ring so the badge reads clearly. */
+.cake-scene .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--gold2)}
+.cake-scene .btn.ghost:hover,.cake-scene .btn.ghost:focus-visible{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.cake-scene :focus-visible{outline-color:var(--gold2)}
+header{overflow:visible}
+.nav{overflow:visible}
+.iconbtn{overflow:visible}
+.badge{top:-5px;right:-3px;z-index:2;min-width:20px;text-align:center;border:2px solid var(--cream);line-height:1.25}
+@media(max-width:860px){
+ .nav{padding-right:7px}
+ .badge{top:-5px;right:-3px}
+}
 </style>
 </head>
 <body>
