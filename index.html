@@ -253,10 +253,67 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
  .mobilebar .btn.small{font-size:.84rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ===== v7 premium transformation layer ===== */
+:root{--cream:#fbf7ef;--cream2:#f4ecdd;--burg:#47101e;--burg2:#5e1a2b;--gold:#b98a44;--gold2:#d9b877;--ink:#241612;--mut:#77665c;--line:#e7dbc6;--r:16px;--sh:0 2px 10px rgba(71,16,30,.06)}
+body{background:var(--cream);letter-spacing:.002em}
+.topbar{background:#2e0a13;color:#e9d9b8;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px}
+.topbar a{color:#fff;font-weight:700;border-bottom:1px solid var(--gold)}
+header{background:rgba(251,247,239,.97);border-bottom:1px solid var(--line)}
+.logo img{border-radius:50%;border:1px solid var(--gold2);width:50px;height:50px}
+.logo b{letter-spacing:.01em}
+.links{font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
+.links a{padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--gold);color:var(--burg)}
+.iconbtn{border-radius:50%;background:transparent}
+.search{border:1px solid var(--line);border-radius:14px;box-shadow:none;background:#fff}
+.btn{border-radius:12px;letter-spacing:.02em;box-shadow:none}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{border:1px solid var(--gold);background:transparent}
+.hero{background:linear-gradient(105deg,#380c17 55%,#571627);position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 88% 0%,rgba(217,184,119,.22),transparent 60%)}
+.hero .wrap{position:relative;padding:72px 18px 80px}
+.hero h1{font-weight:600;letter-spacing:-.015em;font-size:clamp(2.4rem,5.4vw,3.9rem)}
+.eyebrow{color:var(--gold2)}
+.eyebrow:before{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
+.collage img{border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.trust{border-top:1px solid rgba(217,184,119,.35);padding-top:18px;text-transform:uppercase;letter-spacing:.07em;font-size:.74rem}
+section{padding:72px 0}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}
+.sec-head h2{font-weight:600;letter-spacing:-.01em}
+.cat,.card,.why div{border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+.cat:hover,.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(71,16,30,.12)}
+.card .ph{overflow:hidden}.card .ph img{transition:transform .6s ease;aspect-ratio:4/3;height:auto}
+.card:hover .ph img{transform:scale(1.06)}
+.cat img{aspect-ratio:16/10;height:auto}
+.tag{border-radius:6px;letter-spacing:.08em;text-transform:uppercase}
+.avail{border-radius:6px}
+.chip{border:1px solid var(--line);border-radius:999px;background:transparent}
+.chip.on{background:var(--burg);border-color:var(--burg)}
+.offer{border-radius:16px;box-shadow:none}
+.offer{background:#47101e}.offer:nth-child(2){background:#8a6420;color:#fff}.offer:nth-child(3){background:#17452f}
+.split img{border-radius:16px;box-shadow:none}
+form.card-form{border-radius:16px;box-shadow:none}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;background:#fff}
+footer{background:#2e0a13}
+footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-family:Inter,sans-serif}
+.dept{padding:56px 0}
+.panel{background:#fbf7ef}
+.mbox,.cmpbox{border-radius:18px}
+.mobilebar{background:rgba(251,247,239,.98)}
+@media(max-width:860px){
+ section{padding:44px 0}.dept{padding:38px 0}
+ .hero .wrap{padding:38px 14px 44px}.hero h1{font-size:2.15rem}
+ .topbar{font-size:.66rem;line-height:1.5}
+ .logo img{width:42px;height:42px}
+ .card .ph img{aspect-ratio:1/1}
+ .sec-head{padding-bottom:14px;margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.card .ph img{transition:none}.card:hover .ph img{transform:none}}
 </style>
 </head>
 <body>
-<div class="topbar">📍 Main Bazar Hayaseri, Dir Lower &nbsp;·&nbsp; 📞 <a href="tel:+923176260977">0317-6260977</a> &nbsp;·&nbsp; Fresh · Delicious · Hygienic</div>
+<div class="topbar">Fresh daily in Hayaseri &nbsp;·&nbsp; Bakery, mithai, grocery, toys &amp; gifts &nbsp;·&nbsp; WhatsApp order: <a href="https://wa.me/923176260977" target="_blank" rel="noopener">0317-6260977</a></div>
 <header>
  <div class="wrap nav">
   <a class="logo" href="#home" aria-label="Al-Faisal Bakers and Mega Mart home"><img src="logo.jpg" alt="Al-Faisal Bakers shop front"><span><b>Al-Faisal Bakers</b><span>&amp; Mega Mart</span></span></a>
@@ -265,7 +322,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
    <a href="#categories">Categories</a><a href="#bestchoice">Best Choice</a><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#departments">Departments</a><a href="#cakes">Cakes</a><a href="#mart">Mega Mart</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a>
   </nav>
   <button class="iconbtn" id="wishBtn" aria-label="Open wishlist">♥<span class="badge" id="wishCount">0</span></button>
-  <button class="iconbtn" id="cartBtn" aria-label="Open cart">🛒<span class="badge" id="cartCount">0</span></button>
+  <button class="iconbtn" id="cartBtn" aria-label="Open cart"><span class="badge" id="cartCount">0</span></button>
  </div>
  <div class="wrap searchrow">
   <div class="search"><input id="search" type="search" placeholder="What are you looking for today? Cake, mithai, grocery, toys…" aria-label="Search products"><button class="btn gold small" id="searchBtn">Search</button></div>
@@ -296,18 +353,18 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
 </div></section>
 
 <section id="bestchoice" style="padding-top:10px"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">⭐ Best Choice</p><h2>Har department ki best choice</h2></div><p class="note">Har category se ek khaas pasand — dil dabakar wishlist mein save karein, ⇄ se compare karein.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Best Choice</p><h2>Har department ki best choice</h2></div><p class="note">Har category se ek khaas pasand — dil dabakar wishlist mein save karein, ⇄ se compare karein.</p></div>
  <div class="scrollrow" id="bestChoiceGrid" aria-label="Best choice products"></div>
 </div></section>
 
 <section id="offers" style="background:var(--cream2)"><div class="wrap">
  <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Special offers</p><h2>Deals &amp; bundles</h2></div><p>Sample offers — real deals dukaan se confirm karein.</p></div>
  <div class="offers">
-  <article class="offer reveal"><p class="sample">Sample offer</p><h3>🎂 Bakery Specials</h3><p>Birthday aur custom cakes par khaas rates — apni date pehle book karein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="cakes">See Cakes</button></p></article>
-  <article class="offer reveal"><p class="sample">Sample offer</p><h3>🛒 Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="mart">Shop Grocery</button></p></article>
-  <article class="offer reveal"><p class="sample">Sample offer</p><h3>🎁 Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts</button></p></article>
+  <article class="offer reveal"><p class="sample">Sample offer</p><h3>Bakery Specials</h3><p>Birthday aur custom cakes par khaas rates — apni date pehle book karein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="cakes">See Cakes</button></p></article>
+  <article class="offer reveal"><p class="sample">Sample offer</p><h3>Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="mart">Shop Grocery</button></p></article>
+  <article class="offer reveal"><p class="sample">Sample offer</p><h3>Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts</button></p></article>
  </div>
- <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold)">🏷️ Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
+ <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold)">Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
  <div class="grid" id="offersGrid"></div>
 </div></section>
 
@@ -344,7 +401,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
  <div class="why">
   <div class="reveal">💬<b>WhatsApp ordering</b><p>Cart banayein, ek tap mein order dukaan tak — 0317-6260977.</p></div>
   <div class="reveal">📍<b>Local pickup · delivery confirm</b><p>Dukaan se pickup karein; delivery area aur charges WhatsApp par confirm karein — koi jhoota waada nahi.</p></div>
-  <div class="reveal">🎂<b>Fresh daily</b><p>Cakes aur mithai fresh — Fresh, Delicious, Hygienic hamari pehchan hai.</p></div>
+  <div class="reveal"><b>Fresh daily</b><p>Cakes aur mithai fresh — Fresh, Delicious, Hygienic hamari pehchan hai.</p></div>
   <div class="reveal">🤝<b>Friendly local support</b><p>Main Bazar Hayaseri ki apni dukaan, apne logon ki khidmat. Bakery, grocery, toys, party, gifts — sab ek jagah.</p></div>
  </div>
  <div class="reveal" style="margin-top:26px;background:#fff;border:1px dashed var(--gold);border-radius:var(--r);padding:24px;text-align:center">
@@ -391,7 +448,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
 <div class="drawer" id="drawer" aria-hidden="true">
  <div class="scrim" id="scrim"></div>
  <aside class="panel" role="dialog" aria-label="Shopping cart">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your Cart 🛒</h2><button class="iconbtn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your Cart</h2><button class="iconbtn" id="closeCart" aria-label="Close cart">✕</button></div>
   <div id="cartItems"></div>
   <p class="note" id="cartEmpty">Cart khaali hai — shop se kuch pasand karein.</p>
   <div class="total"><span>Subtotal</span><span id="subTotal">Rs 0</span></div>
@@ -426,7 +483,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
 <div class="drawer" id="wishDrawer" aria-hidden="true">
  <div class="scrim" id="wishScrim"></div>
  <aside class="panel" role="dialog" aria-label="Wishlist">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Wishlist ♥</h2><button class="iconbtn" id="closeWish" aria-label="Close wishlist">✕</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Wishlist</h2><button class="iconbtn" id="closeWish" aria-label="Close wishlist">✕</button></div>
   <div id="wishItems"></div>
   <p class="note" id="wishEmpty">Abhi wishlist khaali hai — dil wala button dabakar pasand save karein.</p>
  </aside>
@@ -453,7 +510,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
 <div class="mobilebar">
  <a class="btn wa small" href="https://wa.me/923176260977" target="_blank" rel="noopener">💬 WhatsApp</a>
  <a class="btn small" href="tel:+923176260977">📞 Call</a>
- <button class="btn gold small" id="cartBtn2">🛒 Cart (<span id="cartCount2">0</span>)</button>
+ <button class="btn gold small" id="cartBtn2">Cart (<span id="cartCount2">0</span>)</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -461,13 +518,13 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:6px 0}foo
 const WA="923176260977";
 const U=id=>"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w=800&q=70";
 const CATS=[
- {id:"cakes",icon:"🎂",name:"Cakes",sub:"Birthday · Wedding · Custom",img:U("1578985545062-69928b1d9587")},
- {id:"bakery",icon:"🍰",name:"Bakery",sub:"Pastries · Cupcakes · Bread",img:U("1509440159596-0249088772ff")},
- {id:"mithai",icon:"🍬",name:"Sweets & Mithai",sub:"Gulab Jamun · Barfi · Laddu",img:U("1558961363-fa8fdf82db35")},
- {id:"mart",icon:"🛒",name:"Mega Mart",sub:"Grocery · Dairy · Household",img:U("1542838132-92c53300491e")},
- {id:"toys",icon:"🧸",name:"Toys",sub:"Kids · Educational · Cars",img:U("1558060370-d644479cb6f7")},
- {id:"party",icon:"🎉",name:"Party Supplies",sub:"Balloons · Decorations",img:U("1530103862676-de8c9debad1d")},
- {id:"gifts",icon:"🎁",name:"Gifts",sub:"Gift boxes · Bouquets",img:U("1549465220-1a8b9238cd48")}
+ {id:"cakes",icon:"",name:"Cakes",sub:"Birthday · Wedding · Custom",img:U("1578985545062-69928b1d9587")},
+ {id:"bakery",icon:"",name:"Bakery",sub:"Pastries · Cupcakes · Bread",img:U("1509440159596-0249088772ff")},
+ {id:"mithai",icon:"",name:"Sweets & Mithai",sub:"Gulab Jamun · Barfi · Laddu",img:U("1558961363-fa8fdf82db35")},
+ {id:"mart",icon:"",name:"Mega Mart",sub:"Grocery · Dairy · Household",img:U("1542838132-92c53300491e")},
+ {id:"toys",icon:"",name:"Toys",sub:"Kids · Educational · Cars",img:U("1558060370-d644479cb6f7")},
+ {id:"party",icon:"",name:"Party Supplies",sub:"Balloons · Decorations",img:U("1530103862676-de8c9debad1d")},
+ {id:"gifts",icon:"",name:"Gifts",sub:"Gift boxes · Bouquets",img:U("1549465220-1a8b9238cd48")}
 ];
 /* Sample catalogue — owner edits names/prices here. Prices are sample, not real. */
 const PRODUCTS=[
@@ -509,7 +566,7 @@ try{wishlist=new Set(JSON.parse(localStorage.getItem("alfaisal-wishlist")||"[]")
 try{compare=JSON.parse(localStorage.getItem("alfaisal-compare")||"[]")}catch(e){compare=[]}try{cart=JSON.parse(localStorage.getItem("alfaisal-cart")||"{}")}catch(e){cart={}}let modalId=null,modalQty=1;
 const $=s=>document.querySelector(s);
 $("#catGrid").innerHTML=CATS.map(c=>`<button class="cat reveal" data-cat="${c.id}" aria-label="Shop ${c.name}"><img src="${c.img}" alt="${c.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'"><div><b>${c.icon} ${c.name}</b><span>${c.sub}</span></div></button>`).join("");
-$("#chips").innerHTML=[{id:"all",name:"⭐ All"}].concat(CATS.map(c=>({id:c.id,name:c.icon+" "+c.name}))).map(c=>`<button class="chip${c.id==="all"?" on":""}" data-chip="${c.id}">${c.name}</button>`).join("");
+$("#chips").innerHTML=[{id:"all",name:"All"}].concat(CATS.map(c=>({id:c.id,name:c.icon+" "+c.name}))).map(c=>`<button class="chip${c.id==="all"?" on":""}" data-chip="${c.id}">${c.name}</button>`).join("");
 
 const pct=p=>p.old?Math.round((1-p.price/p.old)*100):0;
 const priceHTML=p=>`${fmt(p.price)} ${p.old?`<s>${fmt(p.old)}</s> `:""}<small>sample price</small>`;
