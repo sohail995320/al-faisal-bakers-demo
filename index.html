@@ -124,6 +124,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px;background:rgba(255,248,238,.97);border-top:1px solid var(--line)}
 .mobilebar .btn{flex:1}
+.dept{padding:44px 0}.dept.alt{background:var(--cream2)}.dept .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:860px){
@@ -148,7 +149,7 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
   <a class="logo" href="#home" aria-label="Al-Faisal Bakers and Mega Mart home"><img src="logo.jpg" alt="Al-Faisal Bakers shop front"><span><b>Al-Faisal Bakers</b><span>&amp; Mega Mart</span></span></a>
   <button class="iconbtn burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="links" id="links" aria-label="Main">
-   <a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#cakes">Cakes</a><a href="#mart">Mega Mart</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a>
+   <a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#departments">Departments</a><a href="#cakes">Cakes</a><a href="#mart">Mega Mart</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a>
   </nav>
   <button class="iconbtn" id="cartBtn" aria-label="Open cart">🛒<span class="badge" id="cartCount">0</span></button>
  </div>
@@ -200,6 +201,8 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
  <div class="grid" id="grid"></div>
  <p class="note" id="empty" hidden style="text-align:center;padding:36px 0">Kuch nahi mila — doosra lafz try karein, ya WhatsApp par pooch lein: <a href="https://wa.me/923176260977" target="_blank" rel="noopener" style="font-weight:800;color:var(--burg)">0317-6260977</a></p>
 </div></section>
+
+<div id="departments" aria-label="Shop by department"></div>
 
 <section id="cakes" class="dark"><div class="wrap split">
  <img src="cake-making.webp" alt="Baker spreading fresh cream on a cake (demo visual)" loading="lazy">
@@ -259,8 +262,8 @@ footer h3{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0}foo
 
 <footer><div class="wrap cols">
  <div><h3>Al-Faisal Bakers &amp; Mega Mart</h3><p>Fresh · Delicious · Hygienic<br>Main Bazar Hayaseri, Dir Lower, Pakistan</p></div>
- <div><h3>Categories</h3><a href="#categories">Cakes</a><a href="#categories">Bakery</a><a href="#categories">Sweets &amp; Mithai</a><a href="#categories">Mega Mart</a><a href="#categories">Toys</a><a href="#categories">Party Supplies</a><a href="#categories">Gifts</a></div>
- <div><h3>Quick links</h3><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a></div>
+ <div><h3>Categories</h3><a href="#shop" data-goto="cakes">Cakes</a><a href="#shop" data-goto="bakery">Bakery</a><a href="#shop" data-goto="mithai">Sweets &amp; Mithai</a><a href="#shop" data-goto="mart">Mega Mart</a><a href="#shop" data-goto="toys">Toys</a><a href="#shop" data-goto="party">Party Supplies</a><a href="#shop" data-goto="gifts">Gifts</a></div>
+ <div><h3>Quick links</h3><a href="#shop">Shop</a><a href="#offers">Offers</a><a href="#departments">Departments</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a></div>
  <div><h3>Order karein</h3><a href="tel:+923176260977">📞 0317-6260977</a><a href="https://wa.me/923176260977" target="_blank" rel="noopener">💬 WhatsApp Order</a><p style="font-size:.85rem;margin-top:10px">Demo website — sample prices; final price aur availability dukaan se confirm karein.</p></div>
 </div></footer>
 
@@ -338,14 +341,33 @@ const PRODUCTS=[
  {id:17,cat:"party",name:"Party Decoration Kit",price:950,pop:76,img:U("1530103862676-de8c9debad1d"),desc:"Banner, balloons aur table decoration ka poora kit."},
  {id:18,cat:"gifts",name:"Gift Box with Chocolates",price:1300,pop:87,img:U("1549465220-1a8b9238cd48"),desc:"Chocolates ke saath khoobsurat gift box, wrapping included."},
  {id:19,cat:"gifts",name:"Fresh Flower Bouquet",price:1000,pop:79,img:U("1518895949257-7621c3c786d7"),desc:"Har occasion ke liye taza phoolon ka guldasta."},
- {id:20,cat:"gifts",name:"Celebration Gift Bundle",price:2200,old:2800,pop:91,img:U("1513201099705-a9746e1e201f"),desc:"Cake, gift aur balloons — poora celebration ek bundle mein."}
+ {id:20,cat:"gifts",name:"Celebration Gift Bundle",price:2200,old:2800,pop:91,img:U("1513201099705-a9746e1e201f"),desc:"Cake, gift aur balloons — poora celebration ek bundle mein."} ,
+ {id:21,cat:"cakes",name:"Anniversary Cake",price:1800,pop:86,img:U("1464349095431-e9a21285b5f3"),desc:"Anniversary ke liye khaas design, naam ke saath."},
+ {id:22,cat:"bakery",name:"Fresh Pizza (Medium)",price:999,pop:83,img:U("1513104890138-7c749659a591"),desc:"Cheesy fresh pizza, order par tayyar."},
+ {id:23,cat:"mithai",name:"Barfi & Laddu (1 kg)",price:950,pop:84,img:U("1601303516361-9f8a0f0e0e0e"),desc:"Kaju barfi aur motichoor laddu options."},
+ {id:24,cat:"mart",name:"Beverages & Juices Pack",price:600,pop:80,img:U("1437418747212-8d9709afab22"),desc:"Cold drinks, juices aur mineral water."},
+ {id:25,cat:"mart",name:"Chocolates Collection",price:500,pop:89,img:U("1549007994-cb92caebd54b"),desc:"Imported aur local chocolates har pasand ke liye."},
+ {id:26,cat:"mart",name:"Household & Cleaning Essentials",price:750,pop:77,img:U("1584820927498-cfe5211fd8bf"),desc:"Cleaning, kitchen aur ghar ke roz ke essentials."},
+ {id:27,cat:"toys",name:"Games & Puzzles",price:650,pop:75,img:U("1606092195730-5d7b9af1efc5"),desc:"Board games aur puzzles poori family ke liye."},
+ {id:28,cat:"party",name:"Candles & Cake Toppers",price:300,pop:73,img:U("1530103862676-de8c9debad1d"),desc:"Birthday candles, toppers aur celebration accessories."},
+ {id:29,cat:"party",name:"Birthday Sash & Accessories",price:450,pop:71,img:U("1464349153735-7db50ed83c84"),desc:"Sash, caps aur birthday photo props."},
+ {id:30,cat:"gifts",name:"Gift Wrapping Service",price:200,pop:70,img:U("1513201099705-a9746e1e201f"),desc:"Khoobsurat wrapping har gift ke liye, card ke saath."}
 ];
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
 const fmt=n=>"Rs "+n.toLocaleString("en-PK");
-let activeCat="all",cart={},modalId=null,modalQty=1;
+let activeCat="all",cart={};try{cart=JSON.parse(localStorage.getItem("alfaisal-cart")||"{}")}catch(e){cart={}}let modalId=null,modalQty=1;
 const $=s=>document.querySelector(s);
 $("#catGrid").innerHTML=CATS.map(c=>`<button class="cat reveal" data-cat="${c.id}" aria-label="Shop ${c.name}"><img src="${c.img}" alt="${c.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'"><div><b>${c.icon} ${c.name}</b><span>${c.sub}</span></div></button>`).join("");
 $("#chips").innerHTML=[{id:"all",name:"⭐ All"}].concat(CATS.map(c=>({id:c.id,name:c.icon+" "+c.name}))).map(c=>`<button class="chip${c.id==="all"?" on":""}" data-chip="${c.id}">${c.name}</button>`).join("");
+
+function cardHTML(p){return `<article class="card"><div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.name} details"><img src="${p.img}" alt="${p.name} (demo photo)" loading="lazy" onerror="this.src='logo.jpg'">${p.old?`<span class="tag">SAMPLE DEAL</span>`:""}<span class="avail">● Confirm at shop</span></div><div class="bd"><p class="catname">${catName(p.cat)}</p><h3>${p.name}</h3><p class="desc">${p.desc}</p><p class="price">${fmt(p.price)} <small>sample price</small></p><div class="row"><button class="btn small" data-add="${p.id}">Add to Cart</button><button class="btn ghost small" data-open="${p.id}">Details</button></div></div></article>`;}
+function renderDepartments(){
+ $("#departments").innerHTML=CATS.map((c,i)=>{const items=PRODUCTS.filter(p=>p.cat===c.id);
+  return `<section class="dept${i%2?" alt":""}" id="dept-${c.id}"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">${c.icon} Department</p><h2>${c.name}</h2><p>${c.sub}</p></div>
+  <button class="btn ghost small" data-goto="${c.id}">View all ${c.name}</button></div>
+  <div class="grid">${items.map(cardHTML).join("")}</div></div></section>`;}).join("");
+}
 function render(){
  const q=$("#search").value.trim().toLowerCase(),sort=$("#sort").value;
  let list=PRODUCTS.filter(p=>(activeCat==="all"||p.cat===activeCat)&&(!q||(p.name+" "+p.desc+" "+catName(p.cat)).toLowerCase().includes(q)));
@@ -379,7 +401,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&e.target.matches("[data-open]"))openModal(+e.target.dataset.open);
- if(e.key==="Escape"){closeDrawer();closeModal();}
+ if(e.key==="Escape"){closeDrawer();closeModal();$("#links").classList.remove("open");}
 });
 $("#search").addEventListener("input",render);
 $("#searchBtn").addEventListener("click",()=>{$("#shop").scrollIntoView({behavior:"smooth"});render();});
@@ -388,8 +410,9 @@ $("#burger").addEventListener("click",()=>{const l=$("#links");l.classList.toggl
 $("#links").addEventListener("click",()=>$("#links").classList.remove("open"));
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function addToCart(id,qty){cart[id]=(cart[id]||0)+qty;renderCart();toast("✓ Cart mein add ho gaya");}
+Object.keys(cart).forEach(id=>{if(!PRODUCTS.find(p=>p.id==id))delete cart[id]});
 function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id==id).price*q,0);}
-function renderCart(){
+function renderCart(){try{localStorage.setItem("alfaisal-cart",JSON.stringify(cart))}catch(e){}
  const items=Object.entries(cart);
  const count=items.reduce((s,[,q])=>s+q,0);
  $("#cartCount").textContent=count;$("#cartCount2").textContent=count;
@@ -444,8 +467,9 @@ $("#cakeForm").addEventListener("submit",e=>{
  $("#eName").textContent=name?"":"Apna naam likhein";
  $("#ePhone").textContent=phoneOk?"":"Sahi mobile number likhein (e.g. 03xx-xxxxxxx)";
  $("#eType").textContent=type?"":"Cake type select karein";
- $("#eDate").textContent=date?"":"Date select karein — cake kab chahiye?";
- if(!name||!phoneOk||!type||!date)return;
+ const past=date&&new Date(date)<new Date(new Date().toDateString());
+ $("#eDate").textContent=!date?"Date select karein — cake kab chahiye?":past?"Date guzar chuki hai — aane wali date select karein":"";
+ if(!name||!phoneOk||!type||!date||past)return;
  const msg=["Assalamualaikum Al-Faisal Bakers & Mega Mart!","Custom cake order:","",
   `Naam: ${name}`,`Mobile: ${phone}`,`Cake type: ${type}`,`Size: ${$("#cfSize").value}`,
   `Flavour: ${$("#cfFlavour").value}`,`Date needed: ${date}`,
@@ -454,7 +478,7 @@ $("#cakeForm").addEventListener("submit",e=>{
 });
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in");}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-render();renderCart();
+renderDepartments();render();renderCart();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
