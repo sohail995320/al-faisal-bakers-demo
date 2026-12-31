@@ -310,6 +310,25 @@ footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-fa
  .sec-head{padding-bottom:14px;margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){.card .ph img{transition:none}.card:hover .ph img{transform:none}}
+
+/* ===== v8 contrast audit fixes (WCAG AA) ===== */
+:root{--gold-dark:#7c5718;--wa-dark:#147a3d}
+body,.chip,.cat,.iconbtn,.qty button,input,select,textarea,.search input{color:var(--ink)}
+::placeholder{color:#6b5a50;opacity:1}
+:focus-visible{outline-color:var(--gold-dark)}
+.hero :focus-visible,.dark :focus-visible,footer :focus-visible,#compareTray :focus-visible{outline-color:var(--gold2)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.gold:hover{background:var(--gold2);color:var(--ink)}
+.btn.wa{background:var(--wa-dark);color:#fff}
+.btn.wa:hover{background:#11703a;color:#fff}
+.btn.ghost{background:transparent;color:var(--burg);border:1px solid var(--gold-dark)}
+.btn.ghost:hover{background:var(--burg);color:#fff;border-color:var(--burg)}
+.btn.on:hover{background:var(--gold2);color:var(--ink);border-color:var(--gold-dark)}
+.hero .btn.ghost,.dark .btn.ghost,#compareTray .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--gold2)}
+.hero .btn.ghost:hover,.dark .btn.ghost:hover,#compareTray .btn.ghost:hover{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.catname,.logo span span{color:var(--gold-dark)}
+.sample{opacity:1}
+.mbox .iconbtn.x,.cmpbox .iconbtn.x{background:#fff;color:var(--burg);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -348,28 +367,28 @@ footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-fa
 </section>
 
 <section id="categories"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Shop by category</p><h2>Har zaroorat, ek dukaan</h2></div><p>Tap a category to filter the shop below.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Shop by category</p><h2>Har zaroorat, ek dukaan</h2></div><p>Tap a category to filter the shop below.</p></div>
  <div class="cats" id="catGrid"></div>
 </div></section>
 
 <section id="bestchoice" style="padding-top:10px"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Best Choice</p><h2>Har department ki best choice</h2></div><p class="note">Har category se ek khaas pasand — dil dabakar wishlist mein save karein, ⇄ se compare karein.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Best Choice</p><h2>Har department ki best choice</h2></div><p class="note">Har category se ek khaas pasand — dil dabakar wishlist mein save karein, ⇄ se compare karein.</p></div>
  <div class="scrollrow" id="bestChoiceGrid" aria-label="Best choice products"></div>
 </div></section>
 
 <section id="offers" style="background:var(--cream2)"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Special offers</p><h2>Deals &amp; bundles</h2></div><p>Sample offers — real deals dukaan se confirm karein.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Special offers</p><h2>Deals &amp; bundles</h2></div><p>Sample offers — real deals dukaan se confirm karein.</p></div>
  <div class="offers">
   <article class="offer reveal"><p class="sample">Sample offer</p><h3>Bakery Specials</h3><p>Birthday aur custom cakes par khaas rates — apni date pehle book karein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="cakes">See Cakes</button></p></article>
   <article class="offer reveal"><p class="sample">Sample offer</p><h3>Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="mart">Shop Grocery</button></p></article>
   <article class="offer reveal"><p class="sample">Sample offer</p><h3>Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts</button></p></article>
  </div>
- <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold)">Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
+ <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold-dark)">Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
  <div class="grid" id="offersGrid"></div>
 </div></section>
 
 <section id="shop"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Best sellers &amp; more</p><h2>Shop Al-Faisal</h2></div><p class="note">Demo catalogue — prices are sample &amp; editable; final price dukaan se confirm hoga.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Best sellers &amp; more</p><h2>Shop Al-Faisal</h2></div><p class="note">Demo catalogue — prices are sample &amp; editable; final price dukaan se confirm hoga.</p></div>
  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
  <div class="toolbar">
   <label for="sort" style="margin:0">Sort:</label>
@@ -390,14 +409,14 @@ footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-fa
 </div></section>
 
 <section id="mart"><div class="wrap split">
- <div class="reveal"><p class="eyebrow" style="color:var(--gold)">Mega Mart</p><h2>Roz ka saaman, bina chakkar</h2>
+ <div class="reveal"><p class="eyebrow" style="color:var(--gold-dark)">Mega Mart</p><h2>Roz ka saaman, bina chakkar</h2>
  <p>Rice aur flour, oil aur ghee, spices, beverages, snacks, dairy aur household essentials — ghar ki list WhatsApp karein, hum tayyar kar denge.</p>
  <div class="cta"><button class="btn" data-goto="mart">Shop Mega Mart</button><a class="btn wa" href="https://wa.me/923176260977?text=Assalamualaikum!%20Mujhe%20grocery%20list%20bhejni%20hai." target="_blank" rel="noopener">WhatsApp List Bhejein</a></div></div>
  <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Grocery shelves (demo photo)" loading="lazy" onerror="this.src='logo.jpg'">
 </div></section>
 
 <section style="background:var(--cream2)"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Why shop with us</p><h2>Hayaseri ka apna bazaar</h2></div></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Why shop with us</p><h2>Hayaseri ka apna bazaar</h2></div></div>
  <div class="why">
   <div class="reveal">💬<b>WhatsApp ordering</b><p>Cart banayein, ek tap mein order dukaan tak — 0317-6260977.</p></div>
   <div class="reveal">📍<b>Local pickup · delivery confirm</b><p>Dukaan se pickup karein; delivery area aur charges WhatsApp par confirm karein — koi jhoota waada nahi.</p></div>
@@ -411,7 +430,7 @@ footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-fa
 </div></section>
 
 <section id="custom"><div class="wrap">
- <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold)">Custom cake order</p><h2>Apna cake design karein</h2></div><p>Form bharein — order WhatsApp par dukaan ko chala jayega.</p></div>
+ <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Custom cake order</p><h2>Apna cake design karein</h2></div><p>Form bharein — order WhatsApp par dukaan ko chala jayega.</p></div>
  <form class="card-form reveal" id="cakeForm" novalidate>
   <div class="fgrid">
    <div><label for="cfName">Your name *</label><input id="cfName" placeholder="e.g. Ahmad Khan" autocomplete="name"><p class="err" id="eName"></p></div>
@@ -428,7 +447,7 @@ footer h3{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-fa
 
 <section id="contact" style="background:var(--cream2)"><div class="wrap split">
  <img src="logo.jpg" alt="Al-Faisal Bakers &amp; Mega Mart shop front, Main Bazar Hayaseri" loading="lazy">
- <div class="reveal"><p class="eyebrow" style="color:var(--gold)">Visit us</p><h2>Main Bazar Hayaseri, Dir Lower</h2>
+ <div class="reveal"><p class="eyebrow" style="color:var(--gold-dark)">Visit us</p><h2>Main Bazar Hayaseri, Dir Lower</h2>
  <p>Order ya maloomat ke liye call / WhatsApp karein:<br><a href="tel:+923176260977" style="font-weight:800;color:var(--burg);font-size:1.2rem">0317-6260977</a></p>
  <div class="cta">
   <a class="btn wa" href="https://wa.me/923176260977?text=Assalamualaikum!%20Mujhe%20order%20karna%20hai." target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -581,7 +600,7 @@ function renderOffers(){
 function renderDepartments(){
  $("#departments").innerHTML=CATS.map((c,i)=>{const items=PRODUCTS.filter(p=>p.cat===c.id);
   return `<section class="dept${i%2?" alt":""}" id="dept-${c.id}"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">${c.icon} Department</p><h2>${c.name}</h2><p>${c.sub}</p></div>
+  <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold-dark)">${c.icon} Department</p><h2>${c.name}</h2><p>${c.sub}</p></div>
   <button class="btn ghost small" data-goto="${c.id}">View all ${c.name}</button></div>
   <div class="grid">${items.map(cardHTML).join("")}</div></div></section>`;}).join("");
 }
