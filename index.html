@@ -89,6 +89,26 @@ footer{background:var(--brown);color:#f5e7d3;padding:42px 0 96px}footer b{font-f
 @media(max-width:900px){.links{display:none}.burger{display:block}.hero-grid,.split,.contact{grid-template-columns:1fr}.hero-photo>img{height:420px}.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){section{padding:46px 0}.hero{padding:34px 0 44px}.grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}.hero-card{left:12px;right:12px;max-width:none}.sec-head{display:block}.card-actions{flex-direction:column}}
 @media print{header,.stickybar,.drawer{display:none}body{padding:0}}
+
+/* Editorial refinement: Loam/Nesuto/Atelier/Patisserie inspired */
+body{background:#f7f1e6}
+section{padding:88px 0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem}
+.hero{padding:0;background:#2b1d16;color:#f7f1e6;overflow:hidden}
+.hero-grid{min-height:88vh;align-items:stretch}
+.hero-photo{border-radius:0;min-height:60vh}
+.hero-photo img{height:100%;object-fit:cover}
+.hero-card{background:#f7f1e6;color:#2b1d16;border-radius:2px;box-shadow:none}
+.cat-icons{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #e3d5c2;background:#f7f1e6}
+.cat-icons button{background:none;border:0;font:inherit;color:#3b2416;cursor:pointer;text-align:center;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.cat-icons span{display:block;font-size:1.6rem;margin-bottom:6px}
+.card{border-radius:4px;box-shadow:none;border:1px solid #e8dccb;background:#fffdf8}
+.card img{aspect-ratio:4/5;object-fit:cover}
+.dark{background:#2b1d16;color:#f7f1e6}
+.dark p,.dark .note{color:#d8c7b4}
+@media(max-width:760px){section{padding:56px 0}.hero-grid{min-height:auto}}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -112,6 +132,13 @@ footer{background:var(--brown);color:#f5e7d3;padding:42px 0 96px}footer b{font-f
 <div class="hero-card"><b>Taste aur rate, dono shock!</b><span>Custom cake WhatsApp par order karein — design aur budget bata dein.</span></div></div>
 </div></div>
 
+<nav class="cat-icons" aria-label="Categories">
+<button data-jump="birthday"><span>🎂</span>Cakes</button>
+<button data-jump="cupcakes"><span>🧁</span>Cupcakes</button>
+<button data-jump="mithai"><span>🍬</span>Mithai</button>
+<button data-jump="toys"><span>🧸</span>Toys</button>
+<button data-jump="party"><span>🎈</span>Party</button>
+<button data-jump="grocery"><span>🛒</span>Grocery</button></nav>
 <section><div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">Categories</p><h2>Sirf cake nahi — bakers bhi, mega mart bhi</h2></div><p>Category par tap karein, products neeche filter ho jayenge.</p></div>
 <div class="cats" id="catCards"></div></div></section>
@@ -123,7 +150,7 @@ footer{background:var(--brown);color:#f5e7d3;padding:42px 0 96px}footer b{font-f
 <p id="empty" class="note" style="display:none;margin-top:18px">Koi product nahi mila. Search change karein ya WhatsApp par pooch lein.</p>
 </div></section>
 
-<section id="cakes"><div class="wrap split">
+<section class="dark" id="cakes"><div class="wrap split">
 <div class="reveal"><p class="eyebrow">Our Special Cakes</p><h2>Aap ka cake, aap ke design par</h2>
 <p>Birthday, wedding, engagement ya bachon ka panda cake — design WhatsApp par bhejein, hum tayyar kar denge. Offers mein Rs 1,400 wala cake Rs 1,000 aur Rs 1,000 wala Rs 700 mein raha hai.</p>
 <div class="hero-cta"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923176260977?text=Assalamualaikum!%20Mujhe%20custom%20cake%20order%20karna%20hai.">Custom Cake Order</a></div></div>
