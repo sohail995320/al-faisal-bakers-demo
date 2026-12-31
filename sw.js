@@ -1,4 +1,20 @@
-const C="alfaisal-v9-final",A=["./","index.html","logo.jpg","cake-making.webp","cake-final.webp","manifest.webmanifest"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("index.html"))))});
+/* Self-unregistering service worker.
+   The old caching worker served stale, broken versions of the site on
+   phones (empty catalogue). This worker installs, deletes every cache,
+   unregisters itself, and reloads open pages once so they load fresh
+   from the network. The page itself no longer registers a worker,
+   so there is no reload loop. No fetch handler: network passthrough. */
+self.addEventListener("install",function(){self.skipWaiting();});
+self.addEventListener("activate",function(e){
+  e.waitUntil((async function(){
+    try{
+      var keys=await caches.keys();
+      await Promise.all(keys.map(function(k){return caches.delete(k);}));
+    }catch(err){}
+    try{await self.registration.unregister();}catch(err){}
+    try{
+      var clients=await self.clients.matchAll({type:"window"});
+      clients.forEach(function(c){try{c.navigate(c.url);}catch(err){}});
+    }catch(err){}
+  })());
+});
