@@ -593,6 +593,25 @@ header{background:rgba(251,247,239,.82);backdrop-filter:blur(16px) saturate(1.3)
  .btn:active,.chip:active,.herocats button:active,.iconbtn:active,.heart:active,.qty button:active{transform:none}
  .btn.is-loading::before{animation:none}
 }
+
+/* ===== v15 live flaw fix: Compare clip + header icon ovals =====
+   Compare: 2-col mobile card leaves ~65px per .tools button; .btn gap:8px
+   + .78rem text + overflow:hidden (v14 shimmer) clipped "Compare" to
+   "Compar". Tighten gap/padding/type so the full label fits; stack the
+   pair on very narrow phones instead of clipping.
+   Header icons: v10 .nav>*{min-width:0} outranks .iconbtn min-width, and
+   no width was set, so flex shrank wishlist/cart to narrow ovals.
+   Pin explicit square size + flex-basis. v14 effects untouched. */
+header .nav>.iconbtn:not(.burger){width:46px;height:46px;min-width:46px;flex:0 0 46px;padding:0;display:inline-grid;place-items:center;aspect-ratio:1}
+.tools .btn{flex:1 1 0;min-width:0;gap:4px;padding-inline:4px;letter-spacing:0;white-space:nowrap}
+@media(max-width:860px){
+ header .nav>.iconbtn{width:44px;height:44px;min-width:44px;flex:0 0 44px;padding:0}
+ header .nav>.iconbtn:not(.burger){display:inline-grid;place-items:center}
+ .tools{gap:6px}
+ .tools .btn{font-size:.74rem;padding:8px 2px}
+}
+@media(max-width:400px){.tools .btn{font-size:.69rem;gap:3px}}
+@media(max-width:359px){.tools{flex-direction:column}.tools .btn{width:100%;font-size:.78rem;padding:8px 6px}}
 </style>
 </head>
 <body>
