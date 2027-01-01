@@ -513,6 +513,86 @@ header{overflow:visible}
 .hero .eyebrow,.dark .eyebrow,.cake-sticky .eyebrow{background-image:linear-gradient(100deg,var(--gold2) 20%,#fff3cf 42%,var(--gold2) 64%)}
 @keyframes shimmer{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){.card::after,.cat::after{display:none}.hero .btn.gold::before,.chip.on,.eyebrow{animation:none}.eyebrow{-webkit-text-fill-color:currentColor;background:none}.drawer,.modal,.drawer .panel,.modal .mbox,.modal .cmpbox,.toast{transition:none}}
+
+/* ===== v14 button prompts: bevel / beam / shimmer / magnetic / tactile /
+   arrow+sliding pill / frosted glass / add-to-cart morph =====
+   Palette unchanged: burgundy #3d0d1a, ivory #fbf7ef, gold #a87c34/#d9b877. */
+/* 1) 1px top rim bevel on every button-like control */
+.btn,.chip,.herocats button,.iconbtn,.heart,.qty button,.cat{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(61,13,26,.16),0 1px 2px rgba(61,13,26,.10),0 6px 16px rgba(61,13,26,.07)}
+.btn.ghost,.chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(124,87,24,.14),0 1px 2px rgba(61,13,26,.06)}
+.hero .btn.ghost,.dark .btn.ghost,.cake-scene .btn.ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.18)}
+/* 5) 3D tactile press (spring back) */
+.btn,.chip,.herocats button,.iconbtn,.heart,.qty button{
+ transition:transform .18s cubic-bezier(.2,1.45,.3,1),box-shadow .18s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn:active,.chip:active,.herocats button:active,.iconbtn:active,.heart:active,.qty button:active{
+ transform:translateY(2px) scale(.965);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 2px 6px rgba(61,13,26,.28),0 0 0 rgba(61,13,26,0)}
+/* 3) diagonal glass shimmer sweep on primary + card buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:45%;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.38) 45%,rgba(255,255,255,.10) 60%,transparent);
+ transform:translateX(-190%) skewX(-18deg);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover) and (pointer:fine){.btn:hover::after{transform:translateX(320%) skewX(-18deg)}}
+.btn:focus-visible::after{transform:translateX(320%) skewX(-18deg)}
+/* 2) conic border beam: hero primary, nav search (order entry), dock WhatsApp.
+   Border-box gradient keeps the beam inside the box so overflow:hidden
+   (shimmer) cannot clip it. Old v13 hero ::before beam is retired. */
+.hero .btn.gold::before{content:none}
+.hero .btn.gold,header #searchBtn,.mobilebar .btn.wa{
+ border:2px solid transparent;
+ background:linear-gradient(var(--gold),var(--gold)) padding-box,
+  conic-gradient(from var(--mb-angle),rgba(217,184,119,.25) 0 62%,#ffe9b0 78%,#d9a441 88%,rgba(217,184,119,.25) 100%) border-box;
+ animation:mb-spin 3.4s linear infinite}
+.hero .btn.gold:hover,header #searchBtn:hover{
+ background:linear-gradient(var(--gold2),var(--gold2)) padding-box,
+  conic-gradient(from var(--mb-angle),rgba(217,184,119,.25) 0 62%,#fff3cf 78%,#d9a441 88%,rgba(217,184,119,.25) 100%) border-box}
+.mobilebar .btn.wa{
+ background:linear-gradient(var(--wa-dark),var(--wa-dark)) padding-box,
+  conic-gradient(from var(--mb-angle),rgba(217,184,119,.20) 0 62%,#ffe9b0 78%,#d9a441 88%,rgba(217,184,119,.20) 100%) border-box}
+.mobilebar .btn.wa:hover{background:linear-gradient(#11703a,#11703a) padding-box,
+  conic-gradient(from var(--mb-angle),rgba(217,184,119,.20) 0 62%,#ffe9b0 78%,#d9a441 88%,rgba(217,184,119,.20) 100%) border-box}
+/* 6a) arrow micro-slide */
+.btn .arr{display:inline-block;transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+@media(hover:hover) and (pointer:fine){.btn:hover .arr{transform:translateX(4px)}}
+.btn:focus-visible .arr{transform:translateX(4px)}
+/* 6b) sliding filter pill (JS moves .chip-pill behind the active chip;
+   v13 liquid fill retired so the two never stack) */
+.chips{position:relative}
+.chip{z-index:1;background:rgba(255,251,243,.30)}
+.chip::before{transform:translateY(125%) rotate(4deg)}
+.chip.on{background:transparent;color:#fff;border-color:transparent;animation:none}
+.chip-pill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--burg);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.30),0 8px 20px rgba(61,13,26,.28);
+ transition:transform .45s cubic-bezier(.2,1.25,.3,1),width .45s cubic-bezier(.2,1.25,.3,1),height .45s ease;pointer-events:none}
+/* 7) frosted glass secondary buttons + dock with ambient glow */
+.btn.ghost{background:rgba(255,251,243,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+.btn.ghost:hover{background:var(--burg);color:#fff}
+.hero .btn.ghost,.dark .btn.ghost,.cake-scene .btn.ghost,#compareTray .btn.ghost{
+ background:rgba(255,255,255,.10);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}
+.hero .btn.ghost:hover,.dark .btn.ghost:hover,.cake-scene .btn.ghost:hover{background:var(--gold2);color:var(--ink)}
+header{background:rgba(251,247,239,.82);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.mobilebar{background:rgba(251,247,239,.74);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);
+ border-top:1px solid rgba(217,184,119,.55);box-shadow:0 -14px 44px rgba(61,13,26,.20)}
+.mobilebar::before{content:"";position:absolute;left:8%;right:8%;top:-34px;height:34px;pointer-events:none;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(217,184,119,.38),rgba(122,30,46,.12) 55%,transparent 75%);filter:blur(6px)}
+#compareTray{background:rgba(61,13,26,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(0,0,0,.35)}
+/* 8) add-to-cart morph: loading spinner -> checkmark */
+.btn[data-add]{transition:transform .18s cubic-bezier(.2,1.45,.3,1),box-shadow .18s ease,background-color .25s ease,color .25s ease,border-radius .35s cubic-bezier(.2,1.3,.3,1)}
+.btn.is-loading,.btn.is-added{border-radius:999px;pointer-events:none}
+.btn.is-loading::before{content:"";width:15px;height:15px;flex:none;border-radius:50%;
+ border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:btn-spin .6s linear infinite}
+@keyframes btn-spin{to{transform:rotate(360deg)}}
+.btn.is-added{background:#147a3d;color:#fff}
+.btn.is-added::after{display:none}
+@media(prefers-reduced-motion:reduce){
+ .hero .btn.gold,header #searchBtn,.mobilebar .btn.wa{animation:none}
+ .btn::after{display:none}
+ .btn .arr,.chip-pill{transition:none}
+ .btn:active,.chip:active,.herocats button:active,.iconbtn:active,.heart:active,.qty button:active{transform:none}
+ .btn.is-loading::before{animation:none}
+}
 </style>
 </head>
 <body>
@@ -540,7 +620,7 @@ header{overflow:visible}
    <p class="eyebrow">Bakery · Sweets · Mega Mart — Hayaseri</p>
    <h1><span class="w" style="--i:0">Everything</span> <span class="w" style="--i:1">You</span> <span class="w" style="--i:2">Love,</span> <em><span class="w" style="--i:3">All</span> <span class="w" style="--i:4">in</span> <span class="w" style="--i:5">One</span> <span class="w" style="--i:6">Place.</span></em></h1>
    <p>Fresh Bakery, Delicious Sweets, Groceries, Gifts &amp; More. Cakes for every khushi, mithai for every mehman, aur roz ki har zaroorat — sirf Al-Faisal par.</p>
-   <div class="cta"><a class="btn gold" href="#shop">Shop Now</a><a class="btn ghost" href="#categories">Explore Categories</a></div>
+   <div class="cta"><a class="btn gold" href="#shop">Shop Now <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#categories">Explore Categories <span class="arr" aria-hidden="true">→</span></a></div>
    <div class="herocats"><button data-goto="cakes">Cakes</button><button data-goto="mithai">Mithai</button><button data-goto="grocery">Grocery</button><button data-goto="toys">Toys</button><button data-goto="gifts">Gifts</button><button data-goto="party">Party</button></div><div class="trust"><span>✓ WhatsApp ordering</span><span>✓ Custom cakes</span><span>✓ Taste aur rate, dono shock!</span></div>
   </div>
   <div class="collage" aria-hidden="true">
@@ -564,9 +644,9 @@ header{overflow:visible}
 <section id="offers" style="background:var(--cream2)"><div class="wrap">
  <div class="sec-head reveal"><div><p class="eyebrow" style="color:var(--gold-dark)">Special offers</p><h2>Deals &amp; bundles</h2></div><p>Offers ki tafseel dukaan se confirm karein.</p></div>
  <div class="offers">
-  <article class="offer reveal"><p class="sample">Special</p><h3>Bakery Specials</h3><p>Birthday aur custom cakes par khaas rates — apni date pehle book karein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="cakes">See Cakes</button></p></article>
-  <article class="offer reveal"><p class="sample">Special</p><h3>Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="grocery">Shop Grocery</button></p></article>
-  <article class="offer reveal"><p class="sample">Special</p><h3>Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts</button></p></article>
+  <article class="offer reveal"><p class="sample">Special</p><h3>Bakery Specials</h3><p>Birthday aur custom cakes par khaas rates — apni date pehle book karein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="cakes">See Cakes <span class="arr" aria-hidden="true">→</span></button></p></article>
+  <article class="offer reveal"><p class="sample">Special</p><h3>Daily Grocery Deals</h3><p>Rice, flour, oil, ghee aur roz ke essentials par roz ki bachat.</p><p style="margin-top:14px"><button class="btn small" data-goto="grocery">Shop Grocery <span class="arr" aria-hidden="true">→</span></button></p></article>
+  <article class="offer reveal"><p class="sample">Special</p><h3>Birthday &amp; Gift Bundles</h3><p>Cake + balloons + gift wrapping — poora celebration ek order mein.</p><p style="margin-top:14px"><button class="btn gold small" data-goto="gifts">See Gifts <span class="arr" aria-hidden="true">→</span></button></p></article>
  </div>
  <div class="sec-head" style="margin-top:40px"><div><p class="eyebrow" style="color:var(--gold-dark)">Best Offers</p><h2>Sample deals</h2></div><p class="note">Discount % aur purani qeemat dono <b>sample</b> hain — real deal dukaan se confirm karein.</p></div>
  <div class="grid" id="offersGrid"></div>
@@ -602,14 +682,14 @@ header{overflow:visible}
   </div>
   <div class="scene-progress" aria-hidden="true"><i id="sceneBar"></i></div>
   <p class="scene-step" id="sceneStep">Fresh cream lag raha hai…</p>
-  <div class="cta"><button class="btn gold" data-goto="cakes">Browse Cakes</button><a class="btn ghost" href="#custom">Order Custom Cake</a></div>
+  <div class="cta"><button class="btn gold" data-goto="cakes">Browse Cakes <span class="arr" aria-hidden="true">→</span></button><a class="btn ghost" href="#custom">Order Custom Cake <span class="arr" aria-hidden="true">→</span></a></div>
  </div>
 </section>
 
 <section id="mart"><div class="wrap split">
  <div class="reveal"><p class="eyebrow" style="color:var(--gold-dark)">Mega Mart</p><h2>Roz ka saaman, bina chakkar</h2>
  <p>Rice aur flour, oil aur ghee, spices, beverages, snacks, dairy aur household essentials — ghar ki list WhatsApp karein, hum tayyar kar denge.</p>
- <div class="cta"><button class="btn" data-goto="grocery">Shop Mega Mart</button><a class="btn wa" href="https://wa.me/923176260977?text=Assalamualaikum!%20Mujhe%20grocery%20list%20bhejni%20hai." target="_blank" rel="noopener">WhatsApp List Bhejein</a></div></div>
+ <div class="cta"><button class="btn" data-goto="grocery">Shop Mega Mart <span class="arr" aria-hidden="true">→</span></button><a class="btn wa" href="https://wa.me/923176260977?text=Assalamualaikum!%20Mujhe%20grocery%20list%20bhejni%20hai." target="_blank" rel="noopener">WhatsApp List Bhejein</a></div></div>
  <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Grocery shelves" loading="lazy" onerror="this.src='logo.jpg'">
 </div></section>
 
@@ -823,7 +903,7 @@ function renderOffers(){
 }
 function renderDepartments(){
  $("#departments").innerHTML=CATS.map((c,i)=>{const items=PRODUCTS.filter(p=>p.cat===c.id);const v=i%4;
-  const head=`<div class="sec-head dept-head"><div><p class="eyebrow" style="color:var(--gold-dark)">Department ${String(i+1).padStart(2,"0")}</p><h2>${c.name}</h2><p>${c.sub}</p></div><button class="btn ghost small" data-goto="${c.id}">View all</button></div>`;
+  const head=`<div class="sec-head dept-head"><div><p class="eyebrow" style="color:var(--gold-dark)">Department ${String(i+1).padStart(2,"0")}</p><h2>${c.name}</h2><p>${c.sub}</p></div><button class="btn ghost small" data-goto="${c.id}">View all <span class="arr" aria-hidden="true">→</span></button></div>`;
   let body="";
   if(v===0&&items.length>1)body=`<div class="dept-feature">${cardHTML(items[0])}<div class="grid dept-sub">${items.slice(1).map(cardHTML).join("")}</div></div>`;
   else if(v===1)body=`<div class="scrollrow dept-row">${items.map(cardHTML).join("")}</div>`;
@@ -1090,7 +1170,7 @@ window.addEventListener("pageshow",()=>{safeStep(()=>{$("#search").value="";user
    if(!el)return;pending=[el,e.clientX,e.clientY];
    if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!pending)return;const[el,x,y]=pending,r=el.getBoundingClientRect();el.style.setProperty("--mx",((x-r.left)/r.width*100)+"%");el.style.setProperty("--my",((y-r.top)/r.height*100)+"%");});
   },{passive:true});
-  document.querySelectorAll(".hero .cta .btn").forEach(btn=>{
+  document.querySelectorAll(".hero .cta .btn-v13-retired").forEach(btn=>{
    btn.addEventListener("pointermove",e=>{const r=btn.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;btn.style.transition="transform .18s ease-out";btn.style.transform=`translate(${dx*10}px,${dy*7-1}px)`;});
    btn.addEventListener("pointerleave",()=>{btn.style.transition="transform .5s cubic-bezier(.2,1.4,.3,1)";btn.style.transform="";});
   });
@@ -1104,6 +1184,66 @@ window.addEventListener("pageshow",()=>{safeStep(()=>{$("#search").value="";user
   addEventListener("pointerup",end);addEventListener("pointercancel",end);
   row.addEventListener("click",e=>{if(moved>7){e.preventDefault();e.stopPropagation();moved=0;}},true);
  }
+})();
+
+/* v14 button engine: magnetic (desktop), sliding pill, add-to-cart morph */
+(function(){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+ /* 4) magnetic cursor, desktop fine-pointer only, eased with rAF lerp.
+    Max pull 6px so text never leaves its button; press clears the pull
+    so the tactile :active state is what the finger/cursor feels. */
+ if(fine&&!reduced){
+  document.querySelectorAll(".hero .cta .btn,header #searchBtn,.cake-sticky .cta .btn").forEach(btn=>{
+   let tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
+   const tick=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;
+    btn.style.transform="translate("+cx.toFixed(2)+"px,"+cy.toFixed(2)+"px)";
+    if(inside||Math.abs(tx-cx)>.05||Math.abs(ty-cy)>.05)raf=requestAnimationFrame(tick);
+    else{raf=0;btn.style.transform="";}};
+   btn.addEventListener("pointermove",e=>{const r=btn.getBoundingClientRect();
+    tx=Math.max(-6,Math.min(6,(e.clientX-r.left-r.width/2)/r.width*12));
+    ty=Math.max(-4,Math.min(4,(e.clientY-r.top-r.height/2)/r.height*8))-1;
+    inside=true;if(!raf)raf=requestAnimationFrame(tick);});
+   btn.addEventListener("pointerleave",()=>{inside=false;tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick);});
+   btn.addEventListener("pointerdown",()=>{inside=false;tx=0;ty=0;cx=0;cy=0;btn.style.transform="";});
+  });
+ }
+ /* 6b) sliding filter pill behind the active chip */
+ const chipsBox=document.getElementById("chips");
+ let pill=null;
+ function movePill(){
+  if(!chipsBox)return;
+  if(!pill){pill=document.createElement("span");pill.className="chip-pill";pill.setAttribute("aria-hidden","true");chipsBox.prepend(pill);}
+  const on=chipsBox.querySelector(".chip.on");if(!on)return;
+  pill.style.width=on.offsetWidth+"px";pill.style.height=on.offsetHeight+"px";
+  pill.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)";
+ }
+ movePill();
+ addEventListener("resize",movePill,{passive:true});
+ addEventListener("pageshow",()=>setTimeout(movePill,0));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+ document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("[data-chip],[data-cat],[data-goto],[data-reset]"))setTimeout(movePill,0);
+ });
+ /* 8) add-to-cart morph. Cart itself is added by the existing handler
+    immediately; this only animates the button: spinner -> check -> restore.
+    Locked briefly so a double-tap cannot add twice by accident. */
+ document.addEventListener("click",e=>{
+  const btn=e.target.closest&&e.target.closest("[data-add]");
+  if(!btn||btn.classList.contains("is-loading")||btn.classList.contains("is-added"))return;
+  const original=btn.innerHTML;
+  btn.style.minWidth=btn.offsetWidth+"px";
+  btn.setAttribute("aria-live","polite");
+  const done=()=>{
+   if(!btn.isConnected)return;
+   btn.classList.remove("is-loading");btn.classList.add("is-added");btn.textContent="✓ Added";
+   setTimeout(()=>{if(!btn.isConnected)return;
+    btn.classList.remove("is-added");btn.innerHTML=original;btn.style.minWidth="";},950);
+  };
+  if(reduced){done();return;}
+  btn.classList.add("is-loading");btn.textContent="Adding…";
+  setTimeout(done,450);
+ });
 })();
 </script>
 </body>
